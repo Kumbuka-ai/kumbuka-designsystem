@@ -1188,3 +1188,48 @@ p.k-meta, .k-meta > p { max-width: 80ch; }
 @media (max-width: 600px) { .k-diff > li { grid-template-columns: minmax(0, 1fr); } .k-diff-props { grid-column: 1; grid-template-columns: minmax(0, 1fr); } }
 /* A menu anchored under its trigger (row overflow menus). */
 .k-menu--below { top: calc(100% + 4px); right: 0; left: auto; }
+
+/* ======================================================================
+   Round 5 of 2026-11-30: narrow screens and touch (mobile audit of the console,
+   390 and 768 px, 60 states). Extends section 22.
+   ====================================================================== */
+/* Visually hidden text never escapes its block (it took body as containing block inside page scrollers). */
+.k-sr { top: 0; left: 0; }
+.k-actor { position: relative; }
+/* A table clips in its scroller, not in its frame, so popovers anchored in the toolbar are never cut. */
+.k-table { overflow: visible; }
+.k-table > :first-child { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.k-table > :last-child { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
+.k-tscroll { overflow: auto; container-type: inline-size; }
+/* Sticky columns follow the width of the scroller, not of the window: below 900 px of table width the title
+   is capped at 160 px, so the sticky block never takes the whole scroller (section 22). */
+@container (max-width: 900px) { .k-tbl .k-ttitle { max-width: 160px; overflow: hidden; text-overflow: ellipsis; } }
+/* Popovers and menus stay inside the screen; on phones they open as a sheet from the bottom. */
+.k-pop, .k-menu { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+@media (max-width: 600px) {
+  .k-pop, .k-menu { position: fixed; left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-width: none; max-height: 72dvh; z-index: 70;
+                    border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
+  .k-seg { scrollbar-width: thin; }
+}
+/* Step protocol: the two-row layout whenever the protocol itself is narrow (tablet asides included). */
+.k-steps { container-type: inline-size; }
+@container (max-width: 640px) {
+  .k-step-head { grid-template-columns: 16px minmax(0, 1fr) auto; }
+  .k-step-head > .k-step-time { grid-row: 1; grid-column: 3; }
+  .k-step-head > .k-actor, .k-step-head > .k-step-state { grid-column: 2 / -1; }
+  .k-step-body { padding-left: 16px; }
+}
+.k-actor-name { overflow-wrap: anywhere; }
+/* An input fills its control, so tapping the control's padding focuses it. */
+.k-control > input { align-self: stretch; }
+/* Touch: targets at least 24 px everywhere and 44 px for buttons; no hover-only or mouse-only tools. */
+@media (pointer: coarse) {
+  .k-btn { min-height: 44px; }
+  .k-btn--sm { min-height: 36px; }
+  .k-btn--icon { min-width: 44px; }
+  .k-btn--sm.k-btn--icon { min-width: 36px; }
+  .k-tfv, .k-rowlink, .k-sort, .k-gtoggle, .k-tbl .k-link { display: inline-flex; align-items: center; min-height: 24px; }
+  .k-gnav-link, .k-menu-item { min-height: 44px; align-items: center; }
+  .k-tresize { display: none; }
+  .k-keyhint, .k-keys { display: none; }
+}

@@ -620,3 +620,17 @@ read too quiet; exceptions must stand out against the calm (north star "The Cont
   `k-menu--below` (a menu anchored under its trigger). A version switch uses `k-seg`.
 - Icon masks: `--k-ic-file-plus` (write version), `--k-ic-gavel` (put in force), `--k-ic-undo`,
   `--k-ic-trash`, `--k-ic-pencil` (section 19 vocabulary).
+
+### 25.4 Round 5: narrow screens and touch (proposed 2026-11-30, mobile audit)
+
+Measured on 60 states of the console at 390 and 768 px. Extends section 22.
+
+- `k-sr` is anchored (`top:0; left:0`) and `k-actor` positions it: hidden text no longer widens pages.
+- `k-table` no longer clips; its scroller does. Popovers in the toolbar (filter) are never cut.
+- Sticky table columns follow the width of the scroller (container query on `k-tscroll`): below 900 px
+  of table width the title column is capped at 160 px.
+- `k-pop` and `k-menu` stay inside the screen and scroll; below 600 px they open as a bottom sheet.
+- `k-steps` switches to its two-row head whenever the protocol itself is narrower than 640 px.
+- Touch (`pointer: coarse`): buttons at least 44 px (small 36 px), table targets at least 24 px,
+  navigation and menu rows 44 px; resize handles and keyboard legends are hidden.
+- Pages: every sideways scroller is a `k-tscroll` (or carries `position: relative`).
