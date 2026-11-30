@@ -1134,3 +1134,5 @@ button.k-item--mark-warning[aria-selected="true"], button.k-item--mark-warning[a
 .k-notice-acts .k-btn[aria-disabled="true"] { color: var(--fg-3); }
 /* An error on a field whose read state sits deeper (inside dd). */
 .k-field--error .k-read { border-color: var(--status-error-line); }
+/* The small input keeps its size inside a toolbar (the toolbar rule sets the default control height). */
+.k-tbar .k-control.k-control--sm, .k-filter .k-control.k-control--sm { height: 28px; min-height: 28px; }
