@@ -706,6 +706,11 @@ button.k-control[aria-disabled="true"], .k-control[aria-disabled="true"] { backg
   --k-ic-pause: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='14'%20y='4'%20width='4'%20height='16'%20rx='1'/%3E%3Crect%20x='6'%20y='4'%20width='4'%20height='16'%20rx='1'/%3E%3C/svg%3E");
   --k-ic-process: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='8'%20height='8'%20rx='2'/%3E%3Cpath%20d='M7%2011v4a2%202%200%200%200%202%202h4'/%3E%3Crect%20x='13'%20y='13'%20width='8'%20height='8'%20rx='2'/%3E%3C/svg%3E");
   --k-ic-step-task: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='8'%20r='5'/%3E%3Cpath%20d='M20%2021a8%208%200%200%200-16%200'/%3E%3C/svg%3E");
+  --k-ic-file-plus: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z'/%3E%3Cpath%20d='M14%202v4a2%202%200%200%200%202%202h4'/%3E%3Cpath%20d='M9%2015h6'/%3E%3Cpath%20d='M12%2018v-6'/%3E%3C/svg%3E");
+  --k-ic-gavel: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m14.5%2012.5-8%208a2.119%202.119%200%201%201-3-3l8-8'/%3E%3Cpath%20d='m16%2016%206-6'/%3E%3Cpath%20d='m8%208%206-6'/%3E%3Cpath%20d='m9%207%208%208'/%3E%3Cpath%20d='m21%2011-8-8'/%3E%3C/svg%3E");
+  --k-ic-undo: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2014%204%209l5-5'/%3E%3Cpath%20d='M4%209h10.5a5.5%205.5%200%200%201%205.5%205.5a5.5%205.5%200%200%201-5.5%205.5H11'/%3E%3C/svg%3E");
+  --k-ic-trash: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%206h18'/%3E%3Cpath%20d='M19%206v14c0%201-1%202-2%202H7c-1%200-2-1-2-2V6'/%3E%3Cpath%20d='M8%206V4c0-1%201-2%202-2h4c1%200%202%201%202%202v2'/%3E%3Cpath%20d='M10%2011v6'/%3E%3Cpath%20d='M14%2011v6'/%3E%3C/svg%3E");
+  --k-ic-pencil: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21.174%206.812a1%201%200%200%200-3.986-3.987L3.842%2016.174a2%202%200%200%200-.5.83l-1.321%204.352a.5.5%200%200%200%20.623.622l4.353-1.32a2%202%200%200%200%20.83-.497z'/%3E%3Cpath%20d='m15%205%204%204'/%3E%3C/svg%3E");
   --k-toast-offset: 16px;   /* raised while a save bar is open (pattern 4.5) */
 }
 /* An icon drawn by the design system: <span class="k-ic" style="--k-ic: var(--k-ic-copy)"></span> */
@@ -1158,9 +1163,28 @@ button.k-chip--toggle[class*="k-chip--"][aria-pressed="true"] { box-shadow: inse
 /* ---------------- Round 4 of 2026-11-30 (critiques of Vorgänge, Agenten, Prozesse) ---------------- */
 /* A state chip says who established it, wherever a reported and a measured state can meet:
    reported (a holder said it) draws a dashed edge, measured (the platform found it) a solid one. */
-.k-status--reported { box-shadow: inset 0 0 0 1px currentColor; outline: 1px dashed currentColor; outline-offset: -1px; box-shadow: none; }
+.k-status--reported { outline: 1px dashed currentColor; outline-offset: -1px; }
 .k-status--measured { box-shadow: inset 0 0 0 1px currentColor; }
 /* Running prose in a meta paragraph keeps a reading measure. */
 p.k-meta, .k-meta > p { max-width: 80ch; }
 /* A link that is an action in running text reads in the text face; k-link stays for addresses. */
 .k-notice-acts .k-link, .k-panel-head .k-link { font-family: inherit; font-size: inherit; }
+
+/* ---------------- Versions and changes (process modelling, 2026-11-30) ----------------
+   A change mark has its own tone (indigo), so "geändert" never reads as an info property.
+   k-diff lists the changes of a draft against the version in force: one row per object,
+   its mark (neu / geändert / entfernt), its name, and per changed property "vorher → jetzt". */
+.k-chip--change { background: var(--hue-indigo-bg); color: var(--hue-indigo-fg); }
+.k-diff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.k-diff > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.k-diff > li:last-child { border-bottom: 0; }
+.k-diff-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.k-diff > li.is-removed .k-diff-name { text-decoration: line-through; color: var(--fg-2); font-weight: 500; }
+.k-diff-props { grid-column: 2; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 2px 0 0; font-size: 12.5px; }
+.k-diff-props dt { color: var(--fg-2); }
+.k-diff-props dd { margin: 0; overflow-wrap: anywhere; }
+.k-diff-was { color: var(--fg-2); text-decoration: line-through; }
+.k-diff-now { color: var(--fg-1); }
+@media (max-width: 600px) { .k-diff > li { grid-template-columns: minmax(0, 1fr); } .k-diff-props { grid-column: 1; grid-template-columns: minmax(0, 1fr); } }
+/* A menu anchored under its trigger (row overflow menus). */
+.k-menu--below { top: calc(100% + 4px); right: 0; left: auto; }

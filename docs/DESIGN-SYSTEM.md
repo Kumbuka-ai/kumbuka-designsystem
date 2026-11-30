@@ -614,3 +614,9 @@ read too quiet; exceptions must stand out against the calm (north star "The Cont
   versus an exception the platform measured, both in the error tone). Pair with `k-status--icon`.
 - `p.k-meta` keeps a reading measure of 80 characters.
 - Action links inside notices and panel heads read in the text face.
+
+- Versions and changes: `k-chip--change` (indigo, "neu" / "geändert" marks on objects of a draft),
+  `k-diff` (changes of a draft against the version in force: `<ul class="k-diff"><li class="is-new|is-changed|is-removed"><span class="k-chip k-chip--success|--change|--neutral">neu</span><span class="k-diff-name"/><dl class="k-diff-props"><dt/><dd><span class="k-diff-was"/> → <span class="k-diff-now"/></dd></dl></li></ul>`),
+  `k-menu--below` (a menu anchored under its trigger). A version switch uses `k-seg`.
+- Icon masks: `--k-ic-file-plus` (write version), `--k-ic-gavel` (put in force), `--k-ic-undo`,
+  `--k-ic-trash`, `--k-ic-pencil` (section 19 vocabulary).
