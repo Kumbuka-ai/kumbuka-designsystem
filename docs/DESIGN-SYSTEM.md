@@ -634,3 +634,11 @@ Measured on 60 states of the console at 390 and 768 px. Extends section 22.
 - Touch (`pointer: coarse`): buttons at least 44 px (small 36 px), table targets at least 24 px,
   navigation and menu rows 44 px; resize handles and keyboard legends are hidden.
 - Pages: every sideways scroller is a `k-tscroll` (or carries `position: relative`).
+
+### 25.5 Round 6: gaps of the phone and tablet pass (proposed 2026-11-30)
+
+`k-prov--declared` (dotted: declared, not observed, e.g. "laut Controller"); `k-gnav-col--strip`
+(navigation column as a horizontal strip on phones); `k-back` (back control of a one-pane phone flow);
+toasts from the top on phones; notice actions stay inside the notice on phones; the diff mark keeps its
+size; a button or link in a capped title cell truncates itself; the table detail row sizes to its
+scroller and is never clipped by its cell; a fill table grows with its rows on phones.

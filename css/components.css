@@ -1233,3 +1233,33 @@ p.k-meta, .k-meta > p { max-width: 80ch; }
   .k-tresize { display: none; }
   .k-keyhint, .k-keys { display: none; }
 }
+
+/* ---------------- Round 6 of 2026-11-30: gaps found by the phone and tablet pass ---------------- */
+/* Notice actions on phones stay inside the notice (they hang under the text, past the icon). */
+@media (max-width: 600px) { .k-notice-acts { flex-basis: calc(100% - 26px); max-width: calc(100% - 26px); } }
+/* A third source: declared, not observed (e.g. "laut Controller"): a dotted edge. */
+.k-prov--declared { border-style: dotted; }
+/* Diff on phones: the mark keeps its size. */
+@media (max-width: 600px) { .k-diff > li > .k-chip { justify-self: start; } }
+/* A button or link inside a capped title cell truncates itself. */
+.k-tbl .k-ttitle > button, .k-tbl .k-ttitle > a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+/* Detail row: sized to its scroller, and never clipped by its cell (it is sticky). */
+.k-tbl tr.k-tdetail > td { overflow: visible; }
+.k-tdet { width: min(100cqw, 980px); }
+/* Phones: a fill table grows with its rows; the page is the one vertical scroll. */
+@media (max-width: 600px) { .k-table--fill { height: auto; } .k-table--fill .k-tscroll { flex: none; } }
+/* Navigation column as a horizontal strip (phones): labels kept, scrolls sideways. */
+.k-gnav-col--strip { flex-direction: row; align-items: center; gap: 4px; padding: 6px 8px; overflow-x: auto; overflow-y: hidden; position: relative; scrollbar-width: thin; }
+.k-gnav-col--strip .k-eyebrow, .k-gnav-col--strip .k-gnav-sep, .k-gnav-col--strip .k-gnav-toggle { display: none; }
+.k-gnav-col--strip .k-gnav-link { width: auto; flex: none; white-space: nowrap; }
+.k-gnav-col--strip .k-gnav-label { display: inline; -webkit-line-clamp: unset; }
+/* Back control of a one-pane phone flow (list, then entry). */
+.k-back { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 4px; margin-left: -4px;
+          border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--fg-1); cursor: pointer; }
+.k-back::before { content: ""; width: 16px; height: 16px; background: currentColor; transform: rotate(90deg);
+                  -webkit-mask: var(--k-ic-chevron) center / contain no-repeat; mask: var(--k-ic-chevron) center / contain no-repeat; }
+.k-back:hover { background: var(--bg-hover); }
+.k-back:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+@media (pointer: coarse) { .k-back { min-height: 44px; } }
+/* Toasts on phones come from the top, so they never cover the actions at the foot of a form. */
+@media (max-width: 600px) { .k-toasts { top: 8px; bottom: auto; } }
