@@ -598,3 +598,11 @@ Moving the console pages onto section 25 surfaced these gaps; they are closed be
 | `.k-notice-acts .k-btn[aria-disabled]` | Fix: a disabled button inside a notice keeps the disabled look. |
 | `.k-field--error .k-read` | Fix: the error frame also reaches a read state nested in a `dd`. |
 | `--k-ic-task`, `--k-ic-question`, `--k-ic-inbox`, `--k-ic-person-required`, `--k-ic-chevrons-left`, `--k-ic-chevrons-right`, `--k-ic-pause`, `--k-ic-process`, `--k-ic-step-task`, `--k-ic-x`, `--k-ic-more` | Further icon masks; draw one with `<span class="k-ic" style="--k-ic: var(--k-ic-pause)">`. The object kinds (task, question, step task) now have one icon each. |
+
+### 25.2 Round 3: toned chips (proposed 2026-11-30, operator review)
+
+`k-chip--info`, `--warning`, `--error`, `--success`: a chip that carries a status tone because its
+label means something (a signature, a four-eyes control, an exception that needs a hand). A toned
+chip is a property; a status chip (`k-status`, with dot) is a state. Toggles keep their tone and show
+the pressed state with an inset edge in the text colour. Reason: after the extraction the console
+read too quiet; exceptions must stand out against the calm (north star "The Control Room").

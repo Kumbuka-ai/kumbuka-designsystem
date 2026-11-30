@@ -1136,3 +1136,21 @@ button.k-item--mark-warning[aria-selected="true"], button.k-item--mark-warning[a
 .k-field--error .k-read { border-color: var(--status-error-line); }
 /* The small input keeps its size inside a toolbar (the toolbar rule sets the default control height). */
 .k-tbar .k-control.k-control--sm, .k-filter .k-control.k-control--sm { height: 28px; min-height: 28px; }
+
+/* ---------------- Round 3 of 2026-11-30 (operator review): toned chips ----------------
+   A chip may carry a status tone where the label means something (a signature, a four-eyes control,
+   an exception that needs a hand). Tone only, no dot: a status chip (k-status) is a state, a toned
+   chip is a property. Toggles keep their tone and show pressed with an inset edge. */
+.k-chip--info    { background: var(--status-info-bg);    color: var(--status-info-fg); }
+.k-chip--warning { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.k-chip--error   { background: var(--status-error-bg);   color: var(--status-error-fg); }
+.k-chip--success { background: var(--status-success-bg); color: var(--status-success-fg); }
+button.k-chip--toggle.k-chip--info, button.k-chip--toggle.k-chip--warning,
+button.k-chip--toggle.k-chip--error, button.k-chip--toggle.k-chip--success { border-color: transparent; }
+button.k-chip--toggle.k-chip--info    { background: var(--status-info-bg);    color: var(--status-info-fg); }
+button.k-chip--toggle.k-chip--warning { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+button.k-chip--toggle.k-chip--error   { background: var(--status-error-bg);   color: var(--status-error-fg); }
+button.k-chip--toggle.k-chip--success { background: var(--status-success-bg); color: var(--status-success-fg); }
+button.k-chip--toggle[class*="k-chip--"]:not(.k-chip--outline):hover { filter: brightness(0.97); }
+button.k-chip--toggle[class*="k-chip--"][aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 600; }
+.k-chip--error .k-prov, .k-chip--warning .k-prov, .k-chip--info .k-prov { color: inherit; border-color: currentColor; }
