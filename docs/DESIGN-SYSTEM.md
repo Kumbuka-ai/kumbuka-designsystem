@@ -642,3 +642,5 @@ Measured on 60 states of the console at 390 and 768 px. Extends section 22.
 toasts from the top on phones; notice actions stay inside the notice on phones; the diff mark keeps its
 size; a button or link in a capped title cell truncates itself; the table detail row sizes to its
 scroller and is never clipped by its cell; a fill table grows with its rows on phones.
+
+- Also: `k-panel-head` keeps title and tools on one row in a narrow panel (the note wraps below); `k-dlg-note` (a plain note in a dialog foot); `a.k-menu-item` (a navigating menu entry keeps the menu look).

@@ -1263,3 +1263,11 @@ p.k-meta, .k-meta > p { max-width: 80ch; }
 @media (pointer: coarse) { .k-back { min-height: 44px; } }
 /* Toasts on phones come from the top, so they never cover the actions at the foot of a form. */
 @media (max-width: 600px) { .k-toasts { top: 8px; bottom: auto; } }
+/* A panel head on a narrow box: title and tools stay on one row, the note wraps below. */
+@container (max-width: 520px) { .k-panel-head > .k-panel-note { order: 10; flex-basis: 100%; } }
+.k-panel { container-type: inline-size; }
+/* A plain note in a dialog foot (not a keyboard hint): its own row on phones. */
+.k-dlg-note { margin-right: auto; font-size: 12px; color: var(--fg-2); }
+@media (max-width: 600px) { .k-dlg-note { flex-basis: 100%; } }
+/* A menu entry that navigates is an anchor with the menu-item look. */
+a.k-menu-item { color: inherit; text-decoration: none; }
