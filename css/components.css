@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+ * All rights reserved. Copying, reproduction, distribution or any other
+ * use of this file, in whole or in part, without the prior written
+ * permission of the copyright holder is prohibited.
+ */
 /* =====================================================================
    Kumbuka Console - Components
    Sprint 218.2. Reads semantic tokens from tokens.css only.
@@ -36,7 +42,7 @@
              border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1px 5px; }
 .k-pre     { font-family: var(--font-mono); font-size: var(--text-code); line-height: 1.55; background: var(--bg-sunken);
              border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; margin: 0; overflow-x: auto; }
-.k-kbd     { font-family: var(--font-mono); font-size: 11.5px; border: 1px solid var(--border); border-bottom-width: 2px;
+.k-kbd     { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--border); border-bottom-width: 2px;
              border-radius: var(--radius-sm); padding: 0 5px; background: var(--bg-panel); }
 
 /* ---------------- Surfaces ---------------- */
@@ -666,3 +672,401 @@ button.k-control[aria-disabled="true"], .k-control[aria-disabled="true"] { backg
   .k-mbtable .k-table--fill { height: auto; }
   .k-tiles { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ======================================================================
+   PROPOSALS of 2026-11-30 (pattern extraction from the unified console),
+   awaiting ratification; documented in DESIGN-SYSTEM.md section 25.
+   Rule: a page lays out; every visual pattern comes from here.
+   Icons that belong to a pattern (actor kind, notice tone, lock, copy)
+   are drawn by the component as a mask in the Lucide geometry of section
+   19, so no page carries its own icon for them.
+   ====================================================================== */
+:root {
+  --k-ic-person: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2'/%3E%3Ccircle%20cx='12'%20cy='7'%20r='4'/%3E%3C/svg%3E");
+  --k-ic-role: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2'/%3E%3Ccircle%20cx='9'%20cy='7'%20r='4'/%3E%3Cpath%20d='M22%2021v-2a4%204%200%200%200-3-3.87'/%3E%3Cpath%20d='M16%203.13a4%204%200%200%201%200%207.75'/%3E%3C/svg%3E");
+  --k-ic-agent: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%208V4H8'/%3E%3Crect%20x='4'%20y='8'%20width='16'%20height='12'%20rx='2'/%3E%3Cpath%20d='M2%2014h2'/%3E%3Cpath%20d='M20%2014h2'/%3E%3Cpath%20d='M15%2013v2'/%3E%3Cpath%20d='M9%2013v2'/%3E%3C/svg%3E");
+  --k-ic-platform: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='8'%20height='8'%20rx='2'/%3E%3Cpath%20d='M7%2011v4a2%202%200%200%200%202%202h4'/%3E%3Crect%20x='13'%20y='13'%20width='8'%20height='8'%20rx='2'/%3E%3C/svg%3E");
+  --k-ic-system: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%2022v-5'/%3E%3Cpath%20d='M9%208V2'/%3E%3Cpath%20d='M15%208V2'/%3E%3Cpath%20d='M18%208v5a4%204%200%200%201-4%204h-4a4%204%200%200%201-4-4V8Z'/%3E%3C/svg%3E");
+  --k-ic-lock: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='11'%20width='18'%20height='11'%20rx='2'/%3E%3Cpath%20d='M7%2011V7a5%205%200%200%201%2010%200v4'/%3E%3C/svg%3E");
+  --k-ic-info: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='10'/%3E%3Cpath%20d='M12%2016v-4'/%3E%3Cpath%20d='M12%208h.01'/%3E%3C/svg%3E");
+  --k-ic-warning: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3'/%3E%3Cpath%20d='M12%209v4'/%3E%3Cpath%20d='M12%2017h.01'/%3E%3C/svg%3E");
+  --k-ic-error: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='10'/%3E%3Cpath%20d='M12%208v4'/%3E%3Cpath%20d='M12%2016h.01'/%3E%3C/svg%3E");
+  --k-ic-success: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='10'/%3E%3Cpath%20d='m9%2012%202%202%204-4'/%3E%3C/svg%3E");
+  --k-ic-copy: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='8'%20y='8'%20width='14'%20height='14'%20rx='2'/%3E%3Cpath%20d='M4%2016c-1.1%200-2-.9-2-2V4c0-1.1.9-2%202-2h10c1.1%200%202%20.9%202%202'/%3E%3C/svg%3E");
+  --k-ic-check: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M20%206%209%2017l-5-5'/%3E%3C/svg%3E");
+  --k-ic-chevron: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E");
+  --k-ic-x: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%206%206%2018'/%3E%3Cpath%20d='m6%206%2012%2012'/%3E%3C/svg%3E");
+  --k-ic-more: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='1'/%3E%3Ccircle%20cx='19'%20cy='12'%20r='1'/%3E%3Ccircle%20cx='5'%20cy='12'%20r='1'/%3E%3C/svg%3E");
+  --k-toast-offset: 16px;   /* raised while a save bar is open (pattern 4.5) */
+}
+/* An icon drawn by the design system: <span class="k-ic" style="--k-ic: var(--k-ic-copy)"></span> */
+.k-ic { display: inline-block; flex: none; width: 16px; height: 16px; background: currentColor;
+        -webkit-mask: var(--k-ic) center / contain no-repeat; mask: var(--k-ic) center / contain no-repeat; }
+
+/* ---------------- Provenance mark: reported versus measured (product rule) ----------------
+   Who says so: "gemeldet" is what a holder, a person or an agent stated; "gemessen" is what the
+   platform established itself. Same size and form; the line tells them apart, the title explains. */
+.k-prov { display: inline-flex; align-items: center; flex: none; padding: 0 6px; border-radius: var(--radius-sm);
+          font-size: 11px; line-height: 16px; font-weight: 500; color: var(--fg-2); background: transparent; white-space: nowrap;
+          border: 1px dashed var(--fg-3); }
+.k-prov--measured { border-style: solid; border-color: var(--fg-2); color: var(--fg-1); }
+
+/* ---------------- Notice: a static message on a page (not in a table: that is k-tmsg) ----------------
+   Tone by modifier; the icon comes with the tone. No role by default; role="alert" only when it
+   appears as the answer to an act (refusal, pattern 4.12). Actions sit at the end. */
+.k-notice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md);
+            font-size: 13px; line-height: 1.5; background: var(--bg-sunken); color: var(--fg-1); }
+.k-notice::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor;
+                    -webkit-mask: var(--k-ic-info) center / contain no-repeat; mask: var(--k-ic-info) center / contain no-repeat; }
+.k-notice-body { flex: 1; min-width: 0; }
+.k-notice-body > b:first-child { font-weight: 600; }
+.k-notice-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: none; margin: -4px 0; }
+.k-notice-acts .k-btn { color: inherit; }
+.k-notice--info    { background: var(--status-info-bg);    color: var(--status-info-fg); }
+.k-notice--warning { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.k-notice--error   { background: var(--status-error-bg);   color: var(--status-error-fg); }
+.k-notice--success { background: var(--status-success-bg); color: var(--status-success-fg); }
+.k-notice--neutral { color: var(--fg-2); }
+.k-notice--warning::before { -webkit-mask-image: var(--k-ic-warning); mask-image: var(--k-ic-warning); }
+.k-notice--error::before   { -webkit-mask-image: var(--k-ic-error);   mask-image: var(--k-ic-error); }
+.k-notice--success::before { -webkit-mask-image: var(--k-ic-success); mask-image: var(--k-ic-success); }
+.k-notice--locked::before  { -webkit-mask-image: var(--k-ic-lock);    mask-image: var(--k-ic-lock); }
+.k-notice--plain::before { display: none; }
+/* Belongs-to strip: a reference to the object this one belongs to, framed, no tint. */
+.k-notice--frame { background: var(--bg-panel); border: 1px solid var(--border); color: var(--fg-1); }
+@media (max-width: 600px) { .k-notice { flex-wrap: wrap; } .k-notice-acts { flex-basis: 100%; margin: 4px 0 0 26px; } }
+
+/* ---------------- Effect line: what an act sets going and what it cannot undo (product rule) ----------------
+   Stands directly above the buttons of the act; the confirming button carries aria-describedby to it.
+   Neutral, not a warning: the warning tone stays for real risk. --final adds the lock for acts that
+   cannot be taken back. An optional list names effect categories. */
+.k-effect { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-2); max-width: 72ch; }
+.k-effect > p { margin: 0; }
+.k-effect--final::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 2px; background: currentColor;
+                           -webkit-mask: var(--k-ic-lock) center / contain no-repeat; mask: var(--k-ic-lock) center / contain no-repeat; }
+.k-effect-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 6px 0 0; font-size: 13px; color: var(--fg-1); }
+.k-effect-list dt { color: var(--fg-2); }
+.k-effect-list dd { margin: 0; }
+@media (max-width: 600px) { .k-effect-list { grid-template-columns: minmax(0, 1fr); } .k-effect-list dd { margin-bottom: 4px; } }
+
+/* ---------------- State dot: one vocabulary for steps, Vorgaenge and agents ----------------
+   running   info navy, filled, may pulse (.is-live; still under reduced motion)
+   waiting   info navy, ring      question  warning, filled   (a person is needed)
+   error     error, filled         scheduled tertiary ring    done  success, filled
+   off       tertiary, filled      Always with text or aria-label; never colour alone. */
+.k-statedot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-3); }
+.k-statedot--running   { background: var(--status-info-fg); }
+.k-statedot--waiting   { background: transparent; box-shadow: inset 0 0 0 2px var(--status-info-fg); }
+.k-statedot--question  { background: var(--status-warning-fg); }
+.k-statedot--error     { background: var(--status-error-fg); }
+.k-statedot--scheduled { background: transparent; box-shadow: inset 0 0 0 2px var(--fg-3); }
+.k-statedot--done      { background: var(--status-success-fg); }
+.k-statedot--off       { background: var(--fg-3); }
+.k-statedot--lg { width: 10px; height: 10px; }
+@keyframes k-live { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.k-statedot.is-live { animation: k-live 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .k-statedot.is-live { animation: none; } }
+
+/* ---------------- Report: an attributed account (who said what, when) ----------------
+   Head: kind, actor, time, provenance mark. Body: the account. The tone of the kind is carried by the
+   frame, never by a side stripe. */
+.k-report { margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-sunken); max-width: 80ch; }
+.k-report-by { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 6px; font-size: 12px; color: var(--fg-2); }
+.k-report-by > b { color: var(--fg-1); font-weight: 600; }
+.k-report-body { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg-1); }
+.k-report-body > p { margin: 0 0 6px; } .k-report-body > p:last-child { margin: 0; }
+.k-report--question   { border-color: color-mix(in srgb, var(--status-warning-fg) 45%, var(--border)); }
+.k-report--disruption { border-color: var(--status-error-line); }
+.k-report--addendum   { border-style: dashed; background: transparent; }
+.k-report--order      { background: var(--bg-panel); }
+
+/* ---------------- Panel: a box with a head (title, note, count, tools) and a body ----------------
+   Title on the subsection step (14 px). The head sticks while its body scrolls past (pattern 4.5).
+   --flush: the body has no padding (a table or a list fills it). */
+.k-panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); min-width: 0; }
+.k-panel-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 8px 6px 14px;
+                border-bottom: 1px solid var(--border); background: var(--bg-panel); border-radius: var(--radius-lg) var(--radius-lg) 0 0; flex-wrap: wrap; }
+.k-panel-title { margin: 0; font-size: var(--text-h3); font-weight: 600; line-height: var(--leading-tight); }
+.k-panel-note { font-size: var(--text-label); color: var(--fg-2); }
+.k-panel-head .sp { flex: 1; }
+.k-panel-body { padding: 12px 14px 14px; }
+.k-panel--flush > .k-panel-body { padding: 0; }
+.k-panel--plain > .k-panel-head { border-bottom: 0; }
+.k-panel + .k-panel { margin-top: 12px; }
+
+/* ---------------- Facts: label and value pairs ----------------
+   Values wrap; identity (names, actors, addresses) is never cut. --stacked puts the label above
+   (columns from --k-facts-cols, default 3); --inline puts it left (width from --k-facts-label).
+   --clip truncates where only a scan is wanted (table detail rows). */
+.k-facts { display: grid; margin: 0; gap: 6px 24px; font-size: 13px; }
+.k-facts > div { min-width: 0; }
+.k-facts dt { color: var(--fg-2); font-size: var(--text-label); }
+.k-facts dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.k-facts--stacked { grid-template-columns: repeat(var(--k-facts-cols, 3), minmax(0, 1fr)); }
+.k-facts--stacked > div { display: flex; flex-direction: column; gap: 1px; }
+.k-facts--inline { grid-template-columns: var(--k-facts-label, max-content) minmax(0, 1fr); gap: 6px 14px; }
+.k-facts--inline > div { display: contents; }
+.k-facts--clip dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) { .k-facts--stacked { grid-template-columns: repeat(2, minmax(0, 1fr)); } .k-facts--inline { grid-template-columns: minmax(0, 1fr); } .k-facts--inline dd { margin-bottom: 4px; } }
+
+/* ---------------- Count ----------------
+   A number someone reads, tabular, never mono. --strong: the one pill (filter count, selection);
+   --warn: a count that asks for a person. Inside a segmented button or a tab use .n. */
+.k-count { display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 11px; font-weight: 500;
+           font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.k-count--strong { min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--fill-anchor); color: var(--on-anchor); }
+.k-count--warn { color: var(--status-warning-fg); font-weight: 600; }
+.k-seg > button { display: inline-flex; align-items: center; gap: 6px; }
+.k-seg > button .n { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--fg-3); }
+.k-seg > button[aria-pressed="true"] .n { color: inherit; opacity: .8; }
+
+/* ---------------- Actor: who did or does it, with its kind as icon ----------------
+   person, role, team, agent, platform, system. Neutral colour always (orange is create and logo only).
+   The kind is also said in text for assistive technology (k-sr inside). */
+.k-actor { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; vertical-align: middle; }
+.k-actor::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--fg-2);
+                   -webkit-mask: var(--k-ic-person) center / contain no-repeat; mask: var(--k-ic-person) center / contain no-repeat; }
+.k-actor--role::before, .k-actor--team::before { -webkit-mask-image: var(--k-ic-role); mask-image: var(--k-ic-role); }
+.k-actor--agent::before    { -webkit-mask-image: var(--k-ic-agent);    mask-image: var(--k-ic-agent); }
+.k-actor--platform::before { -webkit-mask-image: var(--k-ic-platform); mask-image: var(--k-ic-platform); }
+.k-actor--system::before   { -webkit-mask-image: var(--k-ic-system);   mask-image: var(--k-ic-system); }
+.k-actor-name { min-width: 0; }
+.k-actor--clip .k-actor-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-actor--sm { font-size: 12px; gap: 4px; }
+.k-actor--sm::before { width: 12px; height: 12px; }
+.k-actor--none { color: var(--fg-3); }
+.k-actor--none::before { display: none; }
+
+/* ---------------- Address: an identifying address with its copy button ----------------
+   Mono, secondary colour, breaks anywhere; --link when it leads somewhere (the text is a k-link). */
+.k-addr { display: inline-flex; align-items: flex-start; gap: 2px; min-width: 0; max-width: 100%; }
+.k-addr-text { font-family: var(--font-mono); font-size: var(--text-mono); color: var(--fg-2); word-break: break-all; padding-top: 4px; line-height: 1.45; }
+.k-addr-copy { width: 26px; height: 26px; flex: none; color: var(--fg-2); }
+.k-addr-copy::before { content: ""; width: 14px; height: 14px; background: currentColor;
+                       -webkit-mask: var(--k-ic-copy) center / contain no-repeat; mask: var(--k-ic-copy) center / contain no-repeat; }
+
+/* ---------------- Toast region: one per page, always present (a live region must exist before it speaks) ----------------
+   <div class="k-toasts" role="status"><div class="k-toast-stack">...</div></div>; the offset rises above a save bar. */
+.k-toasts { bottom: var(--k-toast-offset); }
+.k-toasts:empty, .k-toast-stack:empty { display: none; }
+body:has(.k-savebar) { --k-toast-offset: 76px; }
+.k-toast .k-btn { color: inherit; }
+
+/* ---------------- Save bar: unsaved changes of a page (pattern 4.5) ----------------
+   Fixed at the foot of the content; text left, actions right. Cancel is neutral (section 5: never red).
+   --ask: the leave question takes the bar; --error: saving failed. */
+.k-savebar { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 56px; padding: 10px 16px;
+             background: var(--bg-panel); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(16, 29, 43, 0.06);
+             animation: k-savebar-in var(--dur-slow) var(--ease-out); }
+.k-savebar-text { flex: 1; min-width: 0; font-size: 13px; }
+.k-savebar-text .k-link { font-family: inherit; font-size: inherit; }
+.k-savebar--ask { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.k-savebar--error { background: var(--status-error-bg); color: var(--status-error-fg); }
+@keyframes k-savebar-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .k-savebar { animation: none; } }
+@media (max-width: 600px) { .k-savebar > .k-btn { flex: 1; justify-content: center; } .k-savebar-text { flex-basis: 100%; } }
+
+/* ---------------- Read state, editing marks (extends section 6 read state B) ---------------- */
+button.k-read { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: calc(100% + 20px); min-height: var(--density-input);
+                padding: 0 10px; margin: 0 -10px; border: 1px solid transparent; border-radius: var(--radius-md); font-family: var(--font-sans);
+                font-size: var(--text-body); color: var(--fg-1); cursor: pointer; }
+button.k-read:hover { border-color: var(--read-hover-border); background: var(--read-hover-bg); }
+button.k-read:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 0; }
+.k-read-pen { margin-left: auto; color: var(--fg-3); opacity: 0; transition: opacity var(--dur-fast); }
+.k-read:hover .k-read-pen, .k-read:focus-visible .k-read-pen { opacity: 1; }
+.k-field--changed > .k-label::after { content: "geändert"; margin-left: 4px; font-weight: 400; font-size: 11px; color: var(--status-info-fg); }
+.k-changed { font-size: 11px; color: var(--status-info-fg); }
+.k-field--error > .k-read { border-color: var(--status-error-line); }
+
+/* ---------------- Two-line selectable list row ----------------
+   Title line and meta line; selection with the ratified inset edge (aria-selected or aria-current).
+   --mark-warning: the escalation mark ("Person erforderlich") beside the selection edge. */
+.k-item--twoline { display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%; padding: 9px 14px; border-bottom: 1px solid var(--border);
+                   text-align: left; background: transparent; font: inherit; color: var(--fg-1); }
+button.k-item--twoline { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 9px 14px;
+                         border-bottom: 1px solid var(--border); cursor: pointer; font-family: var(--font-sans); color: var(--fg-1); }
+.k-item--twoline:hover { background: var(--bg-hover); }
+.k-item--twoline[aria-selected="true"], .k-item--twoline[aria-current="true"], .k-item--twoline[aria-current="page"] { background: var(--bg-selected); box-shadow: inset 3px 0 0 var(--edge-selected); }
+.k-item--twoline:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }
+.k-item-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 500; }
+.k-item-title > .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-item-title > .t.is-new { font-weight: 600; }
+.k-item-meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--fg-2); }
+.k-item-meta > .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-item-date { flex: none; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.k-item-new { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-1); }
+.k-item--mark-warning { box-shadow: inset 3px 0 0 var(--status-warning-fg); }
+.k-item--mark-warning[aria-selected="true"], .k-item--mark-warning[aria-current="true"] { box-shadow: inset 3px 0 0 var(--status-warning-fg), inset 6px 0 0 var(--edge-selected); }
+.k-item-mark { flex: none; font-size: 11.5px; font-weight: 600; color: var(--status-warning-fg); }
+
+/* ---------------- Navigation list with icons and counts; collapsible (rail, folder column) ----------------
+   <nav class="k-gnav-col">: items carry an icon (k-ic or a k-tone dot), a label that wraps to two lines,
+   and a count. --collapsed shows icons only, counts as small digits, group labels as hairlines. */
+.k-gnav-col { display: flex; flex-direction: column; gap: 1px; padding: 10px 8px 12px; min-height: 0; overflow: auto; }
+.k-gnav-col .k-eyebrow { padding: 14px 10px 4px; }
+.k-gnav-col .k-eyebrow:first-child { padding-top: 4px; }
+.k-gnav-sep { height: 1px; background: var(--border); margin: 10px 4px; }
+.k-gnav-link { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 6px 10px;
+               border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13px; color: var(--fg-1); cursor: pointer; }
+.k-gnav-link:hover { background: var(--bg-hover); }
+.k-gnav-link:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }
+.k-gnav-link[aria-current="page"] { background: var(--bg-selected); box-shadow: inset 3px 0 0 var(--edge-selected); font-weight: 600; }
+.k-gnav-ic { flex: none; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; color: var(--fg-2); }
+.k-gnav-link[aria-current="page"] .k-gnav-ic { color: var(--fg-1); }
+.k-gnav-label { flex: 1; min-width: 0; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.k-gnav-badge { display: none; }
+.k-gnav-toggle { margin-top: auto; align-self: flex-end; flex: none; width: 32px; height: 32px; padding: 0; justify-content: center; }
+.k-gnav-col--collapsed { padding: 10px 6px 12px; overflow-x: hidden; }
+.k-gnav-col--collapsed .k-gnav-link { justify-content: center; padding: 8px 0; }
+.k-gnav-col--collapsed .k-gnav-label { display: none; }
+.k-gnav-col--collapsed .k-count { position: absolute; top: 0; right: 1px; line-height: 1; }
+.k-gnav-col--collapsed .k-eyebrow { height: 1px; padding: 0; margin: 8px 6px; overflow: hidden; font-size: 0; background: var(--border); }
+.k-gnav-col--collapsed .k-eyebrow::before { content: none; }
+.k-gnav-col--collapsed .k-gnav-toggle { align-self: center; }
+.k-gnav-col--collapsed .k-gnav-ic:has(.k-gnav-badge) { width: auto; }
+.k-gnav-col--collapsed .k-gnav-ic:has(.k-gnav-badge) > .k-tone-dot { display: none; }
+.k-gnav-col--collapsed .k-gnav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 3px;
+                                       border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+
+/* ---------------- Tones of the user palette (scopes, tags; section 3) ----------------
+   k-tone-<hue> sets soft ground and text; --strong the strong pair; k-tone-dot is the 8 px marker. */
+.k-tone-rose { --k-tone-bg: var(--palette-rose-soft-bg); --k-tone-fg: var(--palette-rose-soft-fg); }
+.k-tone-ochre { --k-tone-bg: var(--palette-ochre-soft-bg); --k-tone-fg: var(--palette-ochre-soft-fg); }
+.k-tone-olive { --k-tone-bg: var(--palette-olive-soft-bg); --k-tone-fg: var(--palette-olive-soft-fg); }
+.k-tone-green { --k-tone-bg: var(--palette-green-soft-bg); --k-tone-fg: var(--palette-green-soft-fg); }
+.k-tone-turquoise { --k-tone-bg: var(--palette-turquoise-soft-bg); --k-tone-fg: var(--palette-turquoise-soft-fg); }
+.k-tone-petrol { --k-tone-bg: var(--palette-petrol-soft-bg); --k-tone-fg: var(--palette-petrol-soft-fg); }
+.k-tone-blue { --k-tone-bg: var(--palette-blue-soft-bg); --k-tone-fg: var(--palette-blue-soft-fg); }
+.k-tone-navy { --k-tone-bg: var(--palette-navy-soft-bg); --k-tone-fg: var(--palette-navy-soft-fg); }
+.k-tone-indigo { --k-tone-bg: var(--palette-indigo-soft-bg); --k-tone-fg: var(--palette-indigo-soft-fg); }
+.k-tone-violet { --k-tone-bg: var(--palette-violet-soft-bg); --k-tone-fg: var(--palette-violet-soft-fg); }
+[class*="k-tone-"]:not(.k-tone-dot) { background: var(--k-tone-bg); color: var(--k-tone-fg); }
+.k-tone-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k-tone-fg, var(--fg-3)) !important; }
+/* A scope wherever it appears: its dot and its name. */
+.k-scopemark { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; color: inherit; }
+.k-scopemark > .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------- Chips: outline label and toggle (extends the ratified chip) ---------------- */
+.k-chip--outline { background: transparent; border: 1px solid var(--border); color: var(--fg-2); padding: 1px 7px; }
+button.k-chip--toggle { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--radius-sm);
+                        border: 1px solid var(--border); font-family: var(--font-sans); font-size: 12px; line-height: 18px; color: var(--fg-2); cursor: pointer; white-space: nowrap; }
+button.k-chip--toggle:hover { background: var(--bg-hover); color: var(--fg-1); }
+button.k-chip--toggle:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+button.k-chip--toggle[aria-pressed="true"] { background: var(--bg-selected); border-color: var(--edge-selected); color: var(--fg-1); font-weight: 500; }
+
+/* ---------------- Status chip with an icon in place of the dot (paused, exception) ---------------- */
+.k-status--icon::before { display: none; }
+.k-status--icon .k-ic { width: 12px; height: 12px; }
+
+/* ---------------- Small button: one compact size (28 px) for inline and row actions ---------------- */
+.k-btn--sm { height: 28px; padding: 0 8px; font-size: 12.5px; gap: 4px; }
+.k-btn--sm.k-btn--icon { width: 28px; padding: 0; }
+
+/* ---------------- Menu extras ---------------- */
+.k-menu { max-height: min(420px, 70vh); overflow: auto; }
+.k-menu-label { padding: 8px 12px 4px; font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.k-menu-item[aria-checked]::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.k-menu-item[aria-checked="true"]::before { background: currentColor; -webkit-mask: var(--k-ic-check) center / contain no-repeat; mask: var(--k-ic-check) center / contain no-repeat; }
+.k-menu-item[aria-disabled="true"] { color: var(--fg-3); cursor: not-allowed; }
+.k-menu-item[aria-disabled="true"]:hover { background: transparent; }
+.k-pop--end { left: auto; right: 0; }
+
+/* ---------------- Select stand-in for the preview (product: React Aria, section 7) ---------------- */
+.k-select { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: var(--density-input); padding: 0 30px 0 10px; border: 1px solid var(--border);
+            border-radius: var(--radius-md); background: var(--bg-sunken); color: var(--fg-1); font: inherit; font-size: 13px; cursor: pointer; max-width: 100%; }
+.k-selectwrap { position: relative; display: inline-flex; min-width: 0; max-width: 100%; }
+.k-selectwrap > .k-select { width: 100%; }
+.k-selectwrap::after { content: ""; position: absolute; right: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; pointer-events: none; background: var(--fg-2);
+                       -webkit-mask: var(--k-ic-chevron) center / contain no-repeat; mask: var(--k-ic-chevron) center / contain no-repeat; }
+.k-select:hover { border-color: var(--read-hover-border); }
+.k-select:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; border-color: var(--focus-color); }
+.k-select--sm { height: 28px; font-size: 12px; }
+
+/* ---------------- Empty state, compact: inline in a box, no icon ("Keine Aufgaben.") ---------------- */
+.k-empty--compact { align-items: flex-start; text-align: left; padding: 10px 0; gap: 4px; }
+.k-empty--compact .ic { display: none; }
+
+/* ---------------- Step protocol of a Vorgang ----------------
+   One row per step: state dot, name, actor, result or state, time. The head may expand a body. */
+.k-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.k-step { position: relative; border-bottom: 1px solid var(--border); }
+.k-step:last-child { border-bottom: 0; }
+.k-step-head { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 16px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr) 104px; gap: 10px; align-items: center;
+               width: 100%; min-height: var(--density-row); padding: 6px 10px; font-family: var(--font-sans); font-size: 13px; color: var(--fg-1); }
+button.k-step-head { cursor: pointer; }
+button.k-step-head:hover { background: var(--bg-hover); }
+button.k-step-head:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }
+.k-step-name { font-weight: 500; min-width: 0; }
+.k-step-state { color: var(--fg-2); min-width: 0; }
+.k-step-time { text-align: right; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-step-body { display: flex; flex-direction: column; gap: 8px; padding: 4px 12px 12px 36px; }
+.k-step.is-current > .k-step-head { background: var(--bg-selected); box-shadow: inset 3px 0 0 var(--edge-selected); }
+.k-step.is-pending .k-step-name { color: var(--fg-2); font-weight: 400; }
+@media (max-width: 600px) { .k-step-head { grid-template-columns: 16px minmax(0, 1fr) auto; } .k-step-head > .k-actor, .k-step-head > .k-step-state { grid-column: 2 / -1; } .k-step-body { padding-left: 16px; } }
+
+/* ---------------- History: what was done, by whom, when ---------------- */
+.k-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.k-history > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.k-history > li:last-child { border-bottom: 0; }
+.k-history-time { font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.k-history-what { min-width: 0; }
+.k-history-changes { grid-column: 2; margin: 2px 0 0; padding-left: 16px; font-size: 12px; color: var(--fg-2); }
+@media (max-width: 600px) { .k-history > li { grid-template-columns: minmax(0, 1fr); } .k-history-changes { grid-column: 1; } }
+
+/* ---------------- Keys: the visible keyboard legend (signature) ----------------
+   k-keys: a row at the foot of a list; --panel: a popover list; k-keyhint: one hint in a dialog foot.
+   The shortcut itself is also on the control (aria-keyshortcuts). */
+.k-keys { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-2); }
+.k-keys > span { display: inline-flex; align-items: center; gap: 4px; }
+.k-kbd { font-size: 11px; line-height: 16px; }
+.k-keys--panel { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; padding: 10px 12px; border-top: 0; min-width: 260px; }
+.k-keys--panel > span { display: contents; }
+.k-keyhint { font-size: 12px; color: var(--fg-2); margin-right: auto; display: inline-flex; gap: 4px; align-items: center; }
+
+/* ---------------- Meter: how much of something is done (n of m) ---------------- */
+.k-meter { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.k-meter-bar { position: relative; width: 44px; height: 6px; border-radius: var(--radius-sm); background: var(--bg-sunken); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.k-meter-bar > span { position: absolute; inset: 0 auto 0 0; background: var(--fill-anchor); }
+.k-meter--success .k-meter-bar > span { background: var(--status-success-fg); }
+
+/* ---------------- Step number (wizard, numbered sections) ---------------- */
+.k-stepnum { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: 50%;
+             font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--read-hover-border); color: var(--fg-2); background: var(--bg-panel); }
+.k-stepnum.is-on { background: var(--fill-anchor); border-color: var(--fill-anchor); color: var(--on-anchor); }
+.k-stepnum.is-done { background: var(--status-success-bg); border-color: transparent; color: var(--status-success-fg); }
+
+/* ---------------- Dialog extras ---------------- */
+.k-dlg-sub { margin-top: 2px; font-size: 12px; color: var(--fg-2); }
+.k-dlg-head > div { flex: 1; min-width: 0; }
+
+/* ---------------- Disclosure, boxed (help and option groups inside a form) ---------------- */
+.k-disclosure--boxed { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 12px; background: var(--bg-panel); }
+.k-disclosure--boxed + .k-disclosure--boxed { margin-top: 8px; }
+.k-disclosure--boxed > summary { font-size: 13px; }
+.k-disclosure--boxed > :not(summary) { padding-bottom: 12px; }
+
+/* ---------------- Table core extensions (section 12) ----------------
+   Resize handle at the right edge of a header cell; drop marker while a column is moved;
+   the title cell is capped on narrow screens (section 22); a row may carry the focus box. */
+.k-tresize { position: absolute; top: 0; right: -4px; z-index: 5; width: 8px; height: 100%; cursor: col-resize; touch-action: none; }
+.k-tresize::after { content: ""; position: absolute; top: 25%; bottom: 25%; left: 3px; width: 2px; border-radius: var(--radius-sm); background: transparent; }
+th:hover > .k-tresize::after, .k-tresize:focus-visible::after, .k-tresize.is-active::after { background: var(--edge-selected); }
+.k-tresize:focus-visible { outline: none; }
+.k-tbl th.k-tdrop-l { box-shadow: inset 2px 0 0 var(--edge-selected); }
+.k-tbl th.k-tdrop-r { box-shadow: inset -2px 0 0 var(--edge-selected); }
+.k-tbl tbody tr.k-tfocus > td { background: var(--bg-hover); }
+.k-tbl tbody tr.k-tfocus > td:first-child { box-shadow: inset 2px 0 0 var(--focus-color); }
+.k-tfv { all: unset; cursor: pointer; border-radius: var(--radius-sm); }
+.k-tfv:hover, .k-tfv:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
+.k-tfv[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 600px) { .k-tbl .k-ttitle { max-width: 160px; overflow: hidden; text-overflow: ellipsis; } }
+
+/* ---------------- Filter builder (section 7 rule, built here): condition rows inside a popover ---------------- */
+.k-filter { width: min(620px, calc(100vw - 32px)); padding: 0; }
+.k-filter-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.k-filter-rows { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; }
+.k-filter-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr) 28px; gap: 6px; align-items: center; }
+.k-filter-join { font-size: 12px; color: var(--fg-2); }
+.k-filter-foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.k-filter-foot .sp { flex: 1; }
+@media (max-width: 600px) { .k-filter-row { grid-template-columns: minmax(0, 1fr) 28px; } .k-filter-row > :not(:last-child) { grid-column: 1; } .k-filter-row > :last-child { grid-column: 2; grid-row: 1; } }

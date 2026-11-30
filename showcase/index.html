@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+All rights reserved. Copying, reproduction, distribution or any other
+use of this file, in whole or in part, without the prior written
+permission of the copyright holder is prohibited.
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -98,7 +104,7 @@ body { margin: 0; }
 </header>
 <nav class="sc-nav" aria-label="Abschnitte">
   <a href="#farben">Farben</a><a href="#typografie">Typografie</a><a href="#buttons">Buttons</a>
-  <a href="#formular">Formular</a><a href="#kombiniert">Kombinierte Elemente</a><a href="#feldtypen">Weitere Feldtypen</a><a href="#gruppierung">Gruppierung</a><a href="#navigation">Navigation</a><span class="sep"></span><a href="#tabelle">Tabelle</a><a class="sub" href="#t-gruppiert">Gruppiert</a><a class="sub" href="#t-aufklappbar">Aufklappbar</a><a class="sub" href="#t-postfach">Postfach</a><a class="sub" href="#t-baum">Baum</a><span class="sep"></span><a href="#rueckmeldung">Rückmeldung</a><a href="#ueberlagerung">Dialog</a><a href="#icons-sec">Icons</a><a href="#zustaende">Zustände</a>
+  <a href="#formular">Formular</a><a href="#kombiniert">Kombinierte Elemente</a><a href="#feldtypen">Weitere Feldtypen</a><a href="#gruppierung">Gruppierung</a><a href="#navigation">Navigation</a><span class="sep"></span><a href="#tabelle">Tabelle</a><a class="sub" href="#t-gruppiert">Gruppiert</a><a class="sub" href="#t-aufklappbar">Aufklappbar</a><a class="sub" href="#t-postfach">Postfach</a><a class="sub" href="#t-baum">Baum</a><span class="sep"></span><a href="#rueckmeldung">Rückmeldung</a><a href="#ueberlagerung">Dialog</a><a href="#icons-sec">Icons</a><a href="#zustaende">Zustände</a><span class="sep"></span><a href="#muster">Muster der Konsole</a>
 </nav>
 
 <main class="sc-main">
@@ -285,6 +291,114 @@ body { margin: 0; }
   <h1 class="k-title">Dichte und Zustandskatalog <span class="k-state">Vorschlag</span></h1>
   <p class="sc-note">Die Dichte schaltet oben rechts für die ganze Seite um (Komfortabel 36 px Zeile, Kompakt 28 px). Alle Komponenten lesen die Dichte-Tokens; Schriftgrößen bleiben. Eine Tabelle darf für sich übersteuern. Der Katalog zeigt jeden Zustand jeder Komponente, „–“ heißt: den Zustand gibt es dort nicht. Neu vorgeschlagen ist „Gedrückt“: gefüllte Buttons dunkeln ab, neutrale nehmen die Auswahlfläche.</p>
   <div class="k-tscroll" tabindex="0" role="region" aria-label="Zustandskatalog, scrollbar" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-panel)"><div id="states"></div></div>
+</section>
+
+<section class="sc-sec" id="muster">
+  <h1 class="k-title">Muster der Konsole <span class="k-system">vorgeschlagen</span></h1>
+  <p class="sc-note">Aus der Konsole herausgezogen (Abschnitt 25). Eine Seite legt nur das Layout fest; jedes Muster kommt von hier.</p>
+
+  <h2 class="k-h2">Herkunft: gemeldet und gemessen</h2>
+  <div class="sc-row"><span class="k-prov" title="vom Absender gesagt, nicht von der Plattform festgestellt">gemeldet</span>
+    <span class="k-prov k-prov--measured" title="von der Plattform festgestellt">gemessen</span></div>
+
+  <h2 class="k-h2">Hinweis</h2>
+  <div style="display:grid;gap:8px">
+    <div class="k-notice k-notice--warning" role="note"><div class="k-notice-body"><b>Person erforderlich.</b> Diesen Eintrag bearbeitet ein Mensch, hier in der Konsole. Agenten sehen ihn nicht, auch nicht Ihr eigener.</div></div>
+    <div class="k-notice k-notice--warning" role="alert"><div class="k-notice-body"><b>Bereits beantwortet.</b> Anna Becker hat am 29.11.2026, 10:42 mit „Police 7781-22“ geantwortet; Ihre Antwort wurde nicht gesendet.</div><div class="k-notice-acts"><button type="button" class="k-btn k-btn--secondary k-btn--sm">Zur Kenntnis genommen</button></div></div>
+    <div class="k-notice k-notice--info"><div class="k-notice-body">Vorgang 22469 ist pausiert seit 28.11., 14:10 von Jan Böhm.</div></div>
+    <div class="k-notice k-notice--success"><div class="k-notice-body">Beantwortet von Ihnen am 26.11.2026: „Nein“</div></div>
+    <div class="k-notice k-notice--locked k-notice--neutral"><div class="k-notice-body">Diese Störung ist an die Rolle Betrieb gerichtet. Entscheiden kann nur, wer die Rolle hat.</div></div>
+    <div class="k-notice k-notice--frame k-notice--plain"><div class="k-notice-body">Gehört zu Aufgabe 4812 · Wasserschaden Halle 3</div></div>
+  </div>
+
+  <h2 class="k-h2">Folgenhinweis vor einer Handlung</h2>
+  <div class="k-card" style="display:grid;gap:10px;max-width:640px">
+    <div class="k-effect k-effect--final" id="sc-eff"><p>Mit Ihrer Antwort läuft der Schritt Regulierung in Vorgang 22469 weiter. Die erste gültige Antwort entscheidet; zurücknehmen können Sie sie danach nicht.</p></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="k-btn k-btn--tertiary" type="button">Kann ich nicht beantworten</button><button class="k-btn k-btn--confirm" type="button" aria-describedby="sc-eff">Antwort „Anweisen“ senden</button></div>
+    <div class="k-effect"><div><p>Zurückziehen beendet Vorgang 10713:</p><dl class="k-effect-list"><dt>Beginnt nicht</dt><dd>Schritt 4 Freigabe, Schritt 5 Zahlung</dd><dt>Läuft zu Ende</dt><dd>Schritt 3 Gutachten (beim Gutachter-Agenten)</dd><dt>Bleibt erledigt</dt><dd>Schritte 1 und 2</dd></dl></div></div>
+  </div>
+
+  <h2 class="k-h2">Zustandspunkt</h2>
+  <div class="sc-row" style="gap:16px">
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--running is-live" role="img" aria-label="läuft"></span>läuft</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--waiting" role="img" aria-label="wartet"></span>wartet</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--question" role="img" aria-label="Rückfrage offen"></span>Rückfrage offen</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--error" role="img" aria-label="Störung"></span>Störung</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--scheduled" role="img" aria-label="geplant"></span>geplant</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--done" role="img" aria-label="erledigt"></span>erledigt</span>
+    <span class="sc-row" style="gap:6px"><span class="k-statedot k-statedot--off" role="img" aria-label="aus"></span>aus</span>
+  </div>
+
+  <h2 class="k-h2">Bericht</h2>
+  <div style="display:grid;gap:8px">
+    <figure class="k-report"><figcaption class="k-report-by"><span class="k-prov" title="vom Absender gesagt, nicht von der Plattform festgestellt">gemeldet</span> von <span class="k-actor k-actor--agent k-actor--sm"><span class="k-sr">Agent: </span><span class="k-actor-name">Regulierungs-Agent, im Namen von Ihnen</span></span></figcaption><div class="k-report-body">Rechnung 2.340 Euro, Kostenvoranschlag 1.980 Euro. Die Mehrkosten kommen von einem zusätzlichen Hagelschaden an der Motorhaube.</div></figure>
+    <figure class="k-report k-report--disruption"><figcaption class="k-report-by"><b>Störung</b> <span class="k-actor k-actor--agent k-actor--sm"><span class="k-actor-name">Belegleser-Agent</span></span> · 29.11., 09:12 <span class="k-prov">gemeldet</span></figcaption><div class="k-report-body">Beleg nicht lesbar: die Seiten 2 und 3 fehlen im Upload.</div></figure>
+  </div>
+
+  <h2 class="k-h2">Kasten, Fakten, Zähler, Akteur, Adresse</h2>
+  <section class="k-panel" aria-labelledby="sc-pt">
+    <header class="k-panel-head"><h2 class="k-panel-title" id="sc-pt">Beteiligte</h2><span class="k-count">4</span><span class="sp"></span><button class="k-btn k-btn--icon k-btn--tertiary k-btn--sm" aria-label="Mehr" title="Mehr" type="button"><span class="k-ic" style="--k-ic: var(--k-ic-more)"></span></button></header>
+    <div class="k-panel-body">
+      <dl class="k-facts k-facts--stacked">
+        <div><dt>Fragesteller</dt><dd><span class="k-actor k-actor--agent"><span class="k-sr">Agent: </span><span class="k-actor-name">Schaden-Agent, im Namen von Dienstkonto Schaden</span></span></dd></div>
+        <div><dt>An</dt><dd><span class="k-actor k-actor--role"><span class="k-sr">Rolle: </span><span class="k-actor-name">Sachbearbeitung Gebäude</span></span></dd></div>
+        <div><dt>Adresse</dt><dd><span class="k-addr"><code class="k-addr-text">dispatch://schaden-gebaeude/vorgang/2219</code><button type="button" class="k-btn k-btn--icon k-btn--tertiary k-addr-copy" aria-label="Adresse kopieren" title="Adresse kopieren"></button></span></dd></div>
+        <div><dt>Plattform</dt><dd><span class="k-actor k-actor--platform"><span class="k-actor-name">Prozessauswahl</span></span></dd></div>
+        <div><dt>Eingang</dt><dd class="k-num">27.11.2026</dd></div>
+        <div><dt>Scope</dt><dd><span class="k-scopemark"><span class="k-tone-dot k-tone-turquoise"></span><span class="t">Schadenregulierung Gebäude</span></span></dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="sc-row"><span class="k-count">12</span><span class="k-count k-count--warn">3</span><span class="k-count k-count--strong">2</span>
+    <div class="k-seg" role="group" aria-label="Art"><button type="button" aria-pressed="true">Alle<span class="n">8</span></button><button type="button" aria-pressed="false">Aufgaben<span class="n">4</span></button><button type="button" aria-pressed="false">Rückfragen<span class="n">4</span></button></div>
+    <span class="k-chip k-chip--outline">Vorlage</span><button type="button" class="k-chip--toggle" aria-pressed="true">überfällig</button><button type="button" class="k-chip--toggle" aria-pressed="false">festgefahren</button>
+    <span class="k-status k-status--warning k-status--icon"><span class="k-ic" style="--k-ic: var(--k-ic-lock)"></span>pausiert</span>
+    <span class="k-meter k-meter--success" role="img" aria-label="3 von 5"><span class="k-meter-bar"><span style="width:60%"></span></span>3/5</span>
+    <span class="k-stepnum is-done">1</span><span class="k-stepnum is-on">2</span><span class="k-stepnum">3</span>
+  </div>
+
+  <h2 class="k-h2">Zweizeilige Liste und Ordnerspalte</h2>
+  <div style="display:grid;grid-template-columns:220px minmax(0,1fr);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-panel)">
+    <nav class="k-gnav-col" aria-label="Ordner" style="border-right:1px solid var(--border)">
+      <div class="k-eyebrow">Mein Postfach</div>
+      <button class="k-gnav-link" aria-current="page" type="button"><span class="k-gnav-ic"><span class="k-ic" style="--k-ic: var(--k-ic-info)"></span></span><span class="k-gnav-label">Alle offenen</span><span class="k-count">8</span></button>
+      <button class="k-gnav-link" type="button"><span class="k-gnav-ic"><span class="k-ic" style="--k-ic: var(--k-ic-person)"></span></span><span class="k-gnav-label">Person erforderlich</span><span class="k-count k-count--warn">3</span></button>
+      <div class="k-eyebrow">Nach Scope</div>
+      <button class="k-gnav-link" type="button"><span class="k-gnav-ic"><span class="k-tone-dot k-tone-turquoise"></span><span class="k-gnav-badge k-tone-turquoise">SG</span></span><span class="k-gnav-label">Schadenregulierung Gebäude</span><span class="k-count">4</span></button>
+      <button class="k-gnav-link" type="button"><span class="k-gnav-ic"><span class="k-tone-dot k-tone-violet"></span><span class="k-gnav-badge k-tone-violet">SK</span></span><span class="k-gnav-label">Schadenregulierung Kfz</span><span class="k-count">1</span></button>
+    </nav>
+    <div>
+      <button class="k-item k-item--twoline k-item--mark-warning" type="button"><span class="k-item-title"><span class="t">Deckung bestätigen: Wasserschaden Halle 3</span><span class="k-item-date">24.11.</span></span><span class="k-item-meta"><span class="k-scopemark"><span class="k-tone-dot k-tone-turquoise"></span><span class="t">Schadenregulierung Gebäude</span></span>·<span class="t">Schritt Deckung prüfen</span><span class="k-item-mark">Person erforderlich</span></span></button>
+      <button class="k-item k-item--twoline" aria-current="true" type="button"><span class="k-item-title"><span class="t is-new">Werkstattrechnung über dem Kostenvoranschlag. Trotzdem anweisen?</span><span class="k-item-new" aria-label="neu"></span><span class="k-item-date">28.11.</span></span><span class="k-item-meta"><span class="k-scopemark"><span class="k-tone-dot k-tone-violet"></span><span class="t">Schadenregulierung Kfz</span></span>·<span class="t">Regulierungs-Agent, im Namen von Ihnen</span></span></button>
+      <div class="k-keys"><span><kbd class="k-kbd">J</kbd><kbd class="k-kbd">K</kbd> nächster, voriger</span><span><kbd class="k-kbd">R</kbd> beantworten</span></div>
+    </div>
+  </div>
+
+  <h2 class="k-h2">Schrittprotokoll und Verlauf</h2>
+  <div class="k-panel k-panel--flush"><div class="k-panel-body">
+    <ol class="k-steps">
+      <li class="k-step"><div class="k-step-head"><span class="k-statedot k-statedot--done" role="img" aria-label="erledigt"></span><span class="k-step-name">1. Sichten</span><span class="k-actor k-actor--agent k-actor--sm"><span class="k-actor-name">Belegleser-Agent</span></span><span class="k-step-state">erledigt</span><span class="k-step-time">28.11., 09:02</span></div></li>
+      <li class="k-step is-current"><button type="button" class="k-step-head" aria-expanded="true"><span class="k-statedot k-statedot--question" role="img" aria-label="Rückfrage offen"></span><span class="k-step-name">2. Deckung prüfen</span><span class="k-actor k-actor--role k-actor--sm"><span class="k-actor-name">Sachbearbeitung Kfz</span></span><span class="k-step-state">Rückfrage offen</span><span class="k-step-time">28.11., 09:40</span></button>
+        <div class="k-step-body"><figure class="k-report k-report--question"><figcaption class="k-report-by"><b>Rückfrage</b> <span class="k-prov">gemeldet</span></figcaption><div class="k-report-body">Zwei Policen passen zur Meldung. Welche ist gemeint?</div></figure></div></li>
+      <li class="k-step is-pending"><div class="k-step-head"><span class="k-statedot k-statedot--scheduled" role="img" aria-label="ausstehend"></span><span class="k-step-name">3. Gutachten</span><span class="k-actor k-actor--none k-actor--sm"><span class="k-actor-name">noch keiner</span></span><span class="k-step-state">ausstehend</span><span class="k-step-time"></span></div></li>
+    </ol>
+  </div></div>
+  <ol class="k-history"><li><time class="k-history-time">29.11., 10:42</time><div class="k-history-what">Rückfrage beantwortet von <span class="k-actor k-actor--person k-actor--sm"><span class="k-actor-name">Anna Becker</span></span></div><ul class="k-history-changes"><li>Antwort: Police 7781-22</li></ul></li></ol>
+
+  <h2 class="k-h2">Speicherleiste</h2>
+  <div style="position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+    <div class="k-savebar" style="position:static"><span class="k-savebar-text">2 Änderungen nicht gespeichert.</span><button class="k-btn k-btn--secondary" type="button">Verwerfen</button><button class="k-btn k-btn--confirm" type="button">Speichern</button></div>
+  </div>
+
+  <h2 class="k-h2">Auswahl (Vorschau) und Filterbaustein</h2>
+  <div class="k-card k-filter" style="position:static">
+    <div class="k-filter-head"><b>Filter</b><span class="k-count k-count--strong">2</span></div>
+    <div class="k-filter-rows">
+      <div class="k-filter-row"><span class="k-filter-join">Wo</span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Feld"><option>Vorgang</option></select></span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Operator"><option>ist</option></select></span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Wert"><option>Rückfrage offen</option></select></span><button class="k-btn k-btn--icon k-btn--tertiary k-btn--sm" aria-label="Bedingung entfernen" title="Bedingung entfernen" type="button"><span class="k-ic" style="--k-ic: var(--k-ic-x)"></span></button></div>
+      <div class="k-filter-row"><span class="k-filter-join">und</span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Feld"><option>Status</option></select></span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Operator"><option>ist nicht</option></select></span><span class="k-selectwrap"><select class="k-select k-select--sm" aria-label="Wert"><option>Erledigt</option></select></span><button class="k-btn k-btn--icon k-btn--tertiary k-btn--sm" aria-label="Bedingung entfernen" title="Bedingung entfernen" type="button"><span class="k-ic" style="--k-ic: var(--k-ic-x)"></span></button></div>
+    </div>
+    <div class="k-filter-foot"><button class="k-btn k-btn--tertiary" type="button">Bedingung hinzufügen</button><span class="sp"></span><button class="k-btn k-btn--secondary" type="button">Zurücksetzen</button><button class="k-btn k-btn--confirm" type="button">Anwenden</button></div>
+  </div>
 </section>
 
 </main>

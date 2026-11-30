@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+All rights reserved. Copying, reproduction, distribution or any other
+use of this file, in whole or in part, without the prior written
+permission of the copyright holder is prohibited.
+-->
 # Console Design System
 
 Working record of the Kumbuka design system, built in dispatch://kumbuka/sprint/218.2 and
@@ -503,3 +509,68 @@ becomes a repository of its own, published as open source, is open (see section 
   system so that the empty shell renders.
 - Design System artifact in Claude Design.
 - Then: commit by the operator, foreign review (Kimi) against the commit.
+
+## 25. Patterns extracted from the unified console (proposed 2026-11-30)
+
+A design critique of the unified console (inbox 23/40, task list 24/40) and an inventory of its
+pages found about 900 page-local CSS rules, most of them re-implementing the same intent in
+different code: four forms of the mark "gemeldet", thirteen notice classes, four forms of the
+line that says what an act sets going, five actor labels, ten count styles, two toasts, two step
+protocols of the same Vorgang, and three contradictory colour mappings for the same step state.
+This section moves those patterns here. Everything in it is proposed and built in
+`css/components.css` below the marker "PROPOSALS of 2026-11-30"; the showcase renders it under
+"Muster der Konsole".
+
+**The rule behind it.** A page lays out; every visual pattern comes from the design system. A page
+stylesheet may set grid, widths, order and spacing between blocks; it may not define colour, type,
+radius, borders, icons or states of something that occurs on a second page. A pattern that is
+missing here is added here first, then used.
+
+Operator decisions of 2026-11-30: the provenance mark is square (radius 4 px; the pill stays
+reserved for the filter count); panel titles use the subsection step (14 px); step and process
+states map question to warning, waiting and running to info navy (running filled, waiting a ring),
+done to success; cancel in the save bar is neutral (section 5 wins over pattern 4.5).
+
+| Class | What | Markup and modifiers |
+|---|---|---|
+| `k-prov` | Provenance: reported (`gemeldet`, dashed) or measured (`--measured`, solid). Product rule: whatever a holder, person or agent states is reported; what the platform establishes is measured. | `<span class="k-prov" title="vom Absender gesagt, nicht von der Plattform festgestellt">gemeldet</span>`, `<span class="k-prov k-prov--measured" title="von der Plattform festgestellt">gemessen</span>`. Always with the title. |
+| `k-notice` | A static message on a page. `k-tmsg` stays the table message row. | `<div class="k-notice k-notice--warning"><div class="k-notice-body"><b>Lead.</b> text</div><div class="k-notice-acts">buttons</div></div>`. Tones `--info --warning --error --success --neutral`, `--locked` (lock icon), `--frame` (framed, no tint: a "belongs to" strip), `--plain` (no icon). The icon comes with the tone. No role by default; `role="alert"` only as the answer to an act. |
+| `k-effect` | The line above the buttons of an act: what it sets going and what it cannot undo. Product rule (DESIGN.md "Do"). | `<div class="k-effect k-effect--final" id="x"><p>…</p></div>`; the confirming button carries `aria-describedby="x"`. `--final` adds the lock for irreversible acts. Optional `<dl class="k-effect-list">` for effect categories (Beginnt nicht, Läuft zu Ende, …). |
+| `k-statedot` | One state vocabulary for steps, Vorgänge and agents. | `<span class="k-statedot k-statedot--running is-live" role="img" aria-label="läuft">`. States `--running --waiting --question --error --scheduled --done --off`; `--lg`; `.is-live` pulses and stops under reduced motion. Never colour alone. |
+| `k-report` | An attributed account: who said what, when. | `<figure class="k-report k-report--question"><figcaption class="k-report-by"><b>Rückfrage</b> <span class="k-actor k-actor--agent">…</span> · time · <span class="k-prov">gemeldet</span></figcaption><div class="k-report-body">…</div></figure>`. Kinds `--question --disruption --addendum --order`; the frame carries the tone, never a side stripe. |
+| `k-panel` | A box with a head and a body (title, note, count, tools). | `<section class="k-panel" aria-labelledby><header class="k-panel-head"><h2 class="k-panel-title"/><span class="k-panel-note"/><span class="k-count"/><span class="sp"/>tools</header><div class="k-panel-body"/></section>`. `--flush` (body without padding), `--plain` (head without rule). The head sticks. (`k-box` is the checkbox and stays so.) |
+| `k-facts` | Label and value pairs; values wrap, identity is never cut. | `<dl class="k-facts k-facts--stacked"><div><dt/><dd/></div></dl>`. `--stacked` (label above; `--k-facts-cols`, default 3), `--inline` (label left; `--k-facts-label`, default max-content), `--clip` (truncate, for scan views). `k-tdet-facts` and `k-tile-facts` stay for table detail and cards. |
+| `k-count` | A number someone reads. | `<span class="k-count">12</span>`; `--strong` (the one pill: filter count, selection), `--warn`. In `k-seg` buttons and tabs use `<span class="n">`. Never mono. |
+| `k-actor` | Who did or does it, kind as icon, always neutral (never orange). | `<span class="k-actor k-actor--agent"><span class="k-sr">Agent: </span><span class="k-actor-name">Schadenprüfer-Agent</span></span>`. Kinds `--person --role --team --agent --platform --system --none`; `--sm`; `--clip`. The icon is drawn by the class. |
+| `k-addr` | An identifying address with its copy button. | `<span class="k-addr"><code class="k-addr-text">dispatch://…</code><button type="button" class="k-btn k-btn--icon k-btn--tertiary k-addr-copy" aria-label="Adresse kopieren" title="Adresse kopieren"></button></span>`. Copying confirms with a toast. |
+| `k-toasts` | The page's one toast region, always present. | `<div class="k-toasts" role="status"><div class="k-toast-stack">…k-toast…</div></div>`; rises above an open save bar (`--k-toast-offset`). Behaviour as section 16. |
+| `k-savebar` | Unsaved changes of a page (pattern 4.5). | `<div class="k-savebar"><span class="k-savebar-text"/> Verwerfen (secondary) Speichern (confirm)</div>`; `--ask`, `--error`. Cancel is never red. |
+| `button.k-read`, `.k-read-pen`, `k-field--changed`, `k-field--error`, `.k-changed` | Read state as a button (in-place edit), its pen, and the marks of a changed or failed field. | Extends section 6. |
+| `k-item--twoline` | A selectable list row with title and meta line. | `<button class="k-item k-item--twoline" aria-current="true"><span class="k-item-title"><icon/><span class="t is-new"/><span class="k-item-new"/><span class="k-item-date"/></span><span class="k-item-meta">…<span class="k-item-mark">Person erforderlich</span></span></button>`; `--mark-warning` keeps the escalation edge beside the selection edge. |
+| `k-gnav-col`, `k-gnav-link` | A navigation column with icons and counts; collapsible to icons. | `<nav class="k-gnav-col [k-gnav-col--collapsed]"><div class="k-eyebrow"/> <button class="k-gnav-link" aria-current="page"><span class="k-gnav-ic">icon or <span class="k-tone-dot k-tone-blue"/><span class="k-gnav-badge k-tone-blue">SK</span></span><span class="k-gnav-label"/><span class="k-count"/></button> <div class="k-gnav-sep"/> <button class="k-btn k-btn--icon k-btn--tertiary k-gnav-toggle"/></nav>`. Labels wrap to two lines; collapsed, a scope shows its initials on its colour. |
+| `k-tone-<hue>`, `k-tone-dot`, `k-scopemark` | The user palette as classes (section 3); a scope wherever it appears. | `<span class="k-scopemark"><span class="k-tone-dot k-tone-blue"></span><span class="t">Schadenregulierung Kfz</span></span>`. |
+| `k-chip--outline`, `button.k-chip--toggle` | A neutral meta label; a multi-select filter chip (`aria-pressed`). | Single select stays `k-seg`. No pills. |
+| `k-status--icon` | A status chip with an icon in place of the dot (paused, exception). | `<span class="k-status k-status--warning k-status--icon"><span class="k-ic" style="--k-ic: var(--k-ic-…)"></span>pausiert</span>` |
+| `k-btn--sm` | The one compact button size, 28 px. | Replaces 24, 26 and 28 px one-offs. |
+| `k-menu-label`, `k-menu-item[aria-checked]`, `k-menu-item[aria-disabled]`, `k-pop--end` | Menu group label, check slot, disabled entry, popover aligned right. | `k-menu` scrolls above 420 px. |
+| `k-select` in `k-selectwrap` | A styled native select for the preview only; the product uses React Aria (section 7). | `<span class="k-selectwrap"><select class="k-select [k-select--sm]"/></span>` |
+| `k-empty--compact` | "Keine <Objekte>." inline in a box, no icon. | |
+| `k-steps`, `k-step` | The step protocol of a Vorgang; one drawing for item, step task and Vorgang pages. | `<ol class="k-steps"><li class="k-step [is-current|is-pending]"><button class="k-step-head" aria-expanded><span class="k-statedot"/><span class="k-step-name"/><span class="k-actor"/><span class="k-step-state"/><span class="k-step-time"/></button><div class="k-step-body"/></li></ol>` |
+| `k-history` | What was done, by whom, when. | `<ol class="k-history"><li><time class="k-history-time"/><div class="k-history-what"/><ul class="k-history-changes"/></li></ol>` |
+| `k-keys`, `k-keys--panel`, `k-keyhint` | The visible keyboard legend: a foot row, a popover list, a dialog-foot hint. | Uses `k-kbd`; controls also carry `aria-keyshortcuts`. `k-kbd` moves from 11.5 to 11 px (type ramp). |
+| `k-meter` | n of m done. | `<span class="k-meter [k-meter--success]" role="img" aria-label="3 von 5"><span class="k-meter-bar"><span style="width:60%"></span></span>3/5</span>` |
+| `k-stepnum` | A numbered circle (wizard, numbered sections). | `.is-on`, `.is-done` |
+| `k-dlg-sub` | A subtitle line in a dialog head. | |
+| `k-disclosure--boxed` | A framed disclosure for help and option groups in a form. | |
+| `k-tresize`, `k-tdrop-l/-r`, `k-tfocus`, `k-tfv`, `k-ttitle` | Table core: resize handle, column drop marker, row focus box, click-a-value-to-filter, title cell capped at 160 px on narrow screens. | Extends section 12. Row focus versus the ratified cell focus is open (below). |
+| `k-filter` | The filter builder of section 7 as markup: head, condition rows (join, field, operator, value, remove), foot. | Conditions stack below 600 px (section 22). |
+
+Open, for Concept:
+
+- **Row focus or cell focus in list tables.** Section 12 ratifies the grid keyboard model (cell by
+  cell) and that only the chevron expands; the task list of K3 implements row-roving focus, title
+  click expansion and stored open rows, and K3 SPEC 3.1 describes that. `k-tfocus` serves the
+  latter until this is decided.
+- **The colour of "In Arbeit".** Section 15 does not map the worklist phase "in progress"; the
+  task list draws it in the warning tone on about half of its rows, which spends the exception
+  colour on ordinary work. Proposal: info.
