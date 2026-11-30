@@ -697,6 +697,15 @@ button.k-control[aria-disabled="true"], .k-control[aria-disabled="true"] { backg
   --k-ic-chevron: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E");
   --k-ic-x: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%206%206%2018'/%3E%3Cpath%20d='m6%206%2012%2012'/%3E%3C/svg%3E");
   --k-ic-more: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='1'/%3E%3Ccircle%20cx='19'%20cy='12'%20r='1'/%3E%3Ccircle%20cx='5'%20cy='12'%20r='1'/%3E%3C/svg%3E");
+  --k-ic-task: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='18'%20height='18'%20rx='2'/%3E%3Cpath%20d='m9%2012%202%202%204-4'/%3E%3C/svg%3E");
+  --k-ic-question: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M7.9%2020A9%209%200%201%200%204%2016.1L2%2022Z'/%3E%3C/svg%3E");
+  --k-ic-inbox: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2012h-6l-2%203h-4l-2-3H2'/%3E%3Cpath%20d='M5.45%205.11%202%2012v6a2%202%200%200%200%202%202h16a2%202%200%200%200%202-2v-6l-3.45-6.89A2%202%200%200%200%2016.76%204H7.24a2%202%200%200%200-1.79%201.11z'/%3E%3C/svg%3E");
+  --k-ic-person-required: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='9'%20cy='7'%20r='4'/%3E%3Cpath%20d='M3%2021v-2a4%204%200%200%201%204-4h4'/%3E%3Cpath%20d='M19%2013v4'/%3E%3Cpath%20d='M19%2021h.01'/%3E%3C/svg%3E");
+  --k-ic-chevrons-left: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m11%2017-5-5%205-5'/%3E%3Cpath%20d='m18%2017-5-5%205-5'/%3E%3C/svg%3E");
+  --k-ic-chevrons-right: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m6%2017%205-5-5-5'/%3E%3Cpath%20d='m13%2017%205-5-5-5'/%3E%3C/svg%3E");
+  --k-ic-pause: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='14'%20y='4'%20width='4'%20height='16'%20rx='1'/%3E%3Crect%20x='6'%20y='4'%20width='4'%20height='16'%20rx='1'/%3E%3C/svg%3E");
+  --k-ic-process: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='8'%20height='8'%20rx='2'/%3E%3Cpath%20d='M7%2011v4a2%202%200%200%200%202%202h4'/%3E%3Crect%20x='13'%20y='13'%20width='8'%20height='8'%20rx='2'/%3E%3C/svg%3E");
+  --k-ic-step-task: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='8'%20r='5'/%3E%3Cpath%20d='M20%2021a8%208%200%200%200-16%200'/%3E%3C/svg%3E");
   --k-toast-offset: 16px;   /* raised while a save bar is open (pattern 4.5) */
 }
 /* An icon drawn by the design system: <span class="k-ic" style="--k-ic: var(--k-ic-copy)"></span> */
@@ -1070,3 +1079,58 @@ th:hover > .k-tresize::after, .k-tresize:focus-visible::after, .k-tresize.is-act
 .k-filter-foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
 .k-filter-foot .sp { flex: 1; }
 @media (max-width: 600px) { .k-filter-row { grid-template-columns: minmax(0, 1fr) 28px; } .k-filter-row > :not(:last-child) { grid-column: 1; } .k-filter-row > :last-child { grid-column: 2; grid-row: 1; } }
+
+/* ---------------- Round 2 of 2026-11-30: gaps found while moving the pages ---------------- */
+/* Escalation edge on button rows (the button reset above is more specific than the modifier). */
+button.k-item--twoline { position: relative; }
+button.k-item--mark-warning, .k-item--mark-warning { box-shadow: inset 3px 0 0 var(--status-warning-fg); }
+button.k-item--mark-warning[aria-selected="true"], button.k-item--mark-warning[aria-current="true"],
+.k-item--mark-warning[aria-selected="true"], .k-item--mark-warning[aria-current="true"] { box-shadow: inset 3px 0 0 var(--status-warning-fg), inset 6px 0 0 var(--edge-selected); }
+/* A row that is shown, not chosen. */
+.k-item--static, .k-item--static:hover { cursor: default; background: transparent; }
+/* A link in running text or a label: the sans face (k-link alone is for addresses, in mono). */
+.k-link--text { font-family: inherit; font-size: inherit; }
+/* Actor names that wrap keep the icon on the first line; one more kind: a process run as a step. */
+.k-actor { align-items: flex-start; }
+.k-actor::before { margin-top: 0.2em; }
+.k-actor--process::before { -webkit-mask-image: var(--k-ic-process); mask-image: var(--k-ic-process); }
+/* Text in a tone: a warning or info sentence inside a line (capped counts, missing references). */
+.k-meta--warn { color: var(--status-warning-fg); }
+.k-text--warn { color: var(--status-warning-fg); }
+.k-text--info { color: var(--status-info-fg); }
+.k-ic--info { color: var(--status-info-fg); }
+.k-ic--muted { color: var(--fg-3); }
+/* Paused: set by a person, nothing new begins. */
+.k-statedot--paused { background: transparent; box-shadow: inset 0 0 0 2px var(--status-warning-fg); }
+/* Steps: withdrawn reads struck; on phones the time takes the right end of the first row. */
+.k-step.is-withdrawn .k-step-name { text-decoration: line-through; color: var(--fg-2); }
+@media (max-width: 600px) {
+  .k-step-head { grid-template-columns: 16px minmax(0, 1fr) auto; }
+  .k-step-head > .k-step-time { grid-row: 1; grid-column: 3; }
+  .k-step-head > .k-actor, .k-step-head > .k-step-state { grid-column: 2 / -1; }
+}
+/* Checklist: criteria with done and open entries. */
+.k-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.k-checklist > li { display: flex; gap: 8px; align-items: flex-start; }
+.k-checklist > li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--read-hover-border); }
+.k-checklist > li.is-done { color: var(--fg-2); }
+.k-checklist > li.is-done::before { box-shadow: none; background: var(--status-success-fg); -webkit-mask: var(--k-ic-check) center / contain no-repeat; mask: var(--k-ic-check) center / contain no-repeat; }
+/* A neutral filled chip (kinds without a tone). */
+.k-chip--neutral { background: var(--bg-sunken); color: var(--fg-2); }
+/* A row of chips (active filter conditions under a toolbar). */
+.k-chiprow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+/* A menu button whose menu holds an active setting. */
+.k-btn.is-on { background: var(--bg-selected); box-shadow: inset 0 0 0 1px var(--edge-selected); }
+/* A menu inside a popover keeps the menu's padding. */
+.k-pop.k-menu, .k-pop > .k-menu { padding: 4px 0; }
+.k-pop > .k-menu { position: static; border: 0; box-shadow: none; }
+/* Invalid select, small text input. */
+.k-select[aria-invalid="true"], .k-select--invalid { border: 2px solid var(--status-error-line); padding-left: 9px; }
+.k-control--sm { min-height: 28px; height: 28px; font-size: 13px; padding: 0 8px; }
+/* Table: the header cell being dragged; an expanded row. */
+.k-tbl th.is-dragging { opacity: .45; }
+.k-tbl tbody tr.is-open > td { background: var(--bg-sunken); }
+/* A disabled button inside a notice keeps the disabled look. */
+.k-notice-acts .k-btn[aria-disabled="true"] { color: var(--fg-3); }
+/* An error on a field whose read state sits deeper (inside dd). */
+.k-field--error .k-read { border-color: var(--status-error-line); }

@@ -574,3 +574,27 @@ Open, for Concept:
 - **The colour of "In Arbeit".** Section 15 does not map the worklist phase "in progress"; the
   task list draws it in the warning tone on about half of its rows, which spends the exception
   colour on ordinary work. Proposal: info.
+
+### 25.1 Round 2: gaps found while moving the pages (proposed 2026-11-30)
+
+Moving the console pages onto section 25 surfaced these gaps; they are closed below the marker
+"Round 2" in `components.css`.
+
+| Class | What |
+|---|---|
+| `button.k-item--mark-warning` | Fix: the escalation edge now shows on button rows (the reset of `button.k-item--twoline` was more specific). |
+| `k-item--static` | A two-line row that is shown, not chosen (no hover). |
+| `k-link--text` | A link in running text or a label, in the sans face; `k-link` alone stays for addresses. |
+| `k-actor` | Icon aligned to the first line of a wrapping name; new kind `--process` (a process run as a step). |
+| `k-meta--warn`, `k-text--warn`, `k-text--info`, `k-ic--info`, `k-ic--muted` | Text and icons in a tone inside a line (capped count, missing reference, step-task mark). |
+| `k-statedot--paused` | Paused: a warning ring. |
+| `k-step.is-withdrawn` | Withdrawn step name struck; `k-step-head` keeps the time on the first row below 600 px. |
+| `k-checklist` | Criteria with done and open entries. |
+| `k-chip--neutral`, `k-chiprow` | A neutral filled chip; a row of chips under a toolbar (active filter conditions). |
+| `k-btn.is-on` | A menu button whose menu holds an active setting. |
+| `k-pop > k-menu` | A menu inside a popover keeps the menu's own padding. |
+| `k-select[aria-invalid]`, `k-select--invalid`, `k-control--sm` | Invalid select; a 28 px text input beside `k-select--sm`. |
+| `th.is-dragging`, `tr.is-open` | Table: header cell being dragged; expanded row. |
+| `.k-notice-acts .k-btn[aria-disabled]` | Fix: a disabled button inside a notice keeps the disabled look. |
+| `.k-field--error .k-read` | Fix: the error frame also reaches a read state nested in a `dd`. |
+| `--k-ic-task`, `--k-ic-question`, `--k-ic-inbox`, `--k-ic-person-required`, `--k-ic-chevrons-left`, `--k-ic-chevrons-right`, `--k-ic-pause`, `--k-ic-process`, `--k-ic-step-task`, `--k-ic-x`, `--k-ic-more` | Further icon masks; draw one with `<span class="k-ic" style="--k-ic: var(--k-ic-pause)">`. The object kinds (task, question, step task) now have one icon each. |
