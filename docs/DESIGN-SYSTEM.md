@@ -606,3 +606,11 @@ label means something (a signature, a four-eyes control, an exception that needs
 chip is a property; a status chip (`k-status`, with dot) is a state. Toggles keep their tone and show
 the pressed state with an inset edge in the text colour. Reason: after the extraction the console
 read too quiet; exceptions must stand out against the calm (north star "The Control Room").
+
+### 25.3 Round 4 (proposed 2026-11-30, critiques of Vorgänge, Agenten, Prozesse)
+
+- `k-status--reported` (dashed edge) and `k-status--measured` (solid edge): a state chip says who
+  established it wherever a reported and a measured state can meet (a disruption a holder reported
+  versus an exception the platform measured, both in the error tone). Pair with `k-status--icon`.
+- `p.k-meta` keeps a reading measure of 80 characters.
+- Action links inside notices and panel heads read in the text face.

@@ -1154,3 +1154,13 @@ button.k-chip--toggle.k-chip--success { background: var(--status-success-bg); co
 button.k-chip--toggle[class*="k-chip--"]:not(.k-chip--outline):hover { filter: brightness(0.97); }
 button.k-chip--toggle[class*="k-chip--"][aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 600; }
 .k-chip--error .k-prov, .k-chip--warning .k-prov, .k-chip--info .k-prov { color: inherit; border-color: currentColor; }
+
+/* ---------------- Round 4 of 2026-11-30 (critiques of Vorgänge, Agenten, Prozesse) ---------------- */
+/* A state chip says who established it, wherever a reported and a measured state can meet:
+   reported (a holder said it) draws a dashed edge, measured (the platform found it) a solid one. */
+.k-status--reported { box-shadow: inset 0 0 0 1px currentColor; outline: 1px dashed currentColor; outline-offset: -1px; box-shadow: none; }
+.k-status--measured { box-shadow: inset 0 0 0 1px currentColor; }
+/* Running prose in a meta paragraph keeps a reading measure. */
+p.k-meta, .k-meta > p { max-width: 80ch; }
+/* A link that is an action in running text reads in the text face; k-link stays for addresses. */
+.k-notice-acts .k-link, .k-panel-head .k-link { font-family: inherit; font-size: inherit; }
