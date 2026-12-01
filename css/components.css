@@ -888,7 +888,9 @@ button.k-read:hover { border-color: var(--read-hover-border); background: var(--
 button.k-read:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 0; }
 .k-read-pen { margin-left: auto; color: var(--fg-3); opacity: 0; transition: opacity var(--dur-fast); }
 .k-read:hover .k-read-pen, .k-read:focus-visible .k-read-pen { opacity: 1; }
-.k-field--changed > .k-label::after { content: "geändert"; margin-left: 4px; font-weight: 400; font-size: 11px; color: var(--status-info-fg); }
+/* The "changed" mark is text in the markup (`<span class="k-changed">` inside the label), never CSS content:
+   every visible word comes from the product's message catalogue (round 8, 2026-12-01). */
+.k-field--changed > .k-label .k-changed { margin-left: 4px; font-weight: 400; }
 .k-changed { font-size: 11px; color: var(--status-info-fg); }
 .k-field--error > .k-read { border-color: var(--status-error-line); }
 

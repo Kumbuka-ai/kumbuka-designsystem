@@ -654,3 +654,10 @@ actions side by side with an 8 px gap and wraps; only a leading tertiary action 
 edge (before, each button pulled 10 px left and covered its neighbour). The expand toggle fits its 36 px column on every
 screen: 28 px wide, 40 px high on touch screens, its cell padded 4 px on each side (before, touch screens
 widened it to 44 px and the sticky number column covered half of it).
+
+### 25.7 Round 8: no visible text in CSS (proposed 2026-12-01)
+
+The design system writes no visible word through CSS `content`, so a multilingual product takes every word
+from its message catalogue. The only case was the mark of a changed field: `k-field--changed` no longer adds
+"geändert" through `::after`; the markup puts `<span class="k-changed">` with the word from the catalogue
+into the field's label. Breaking for a consumer that relied on the CSS text.
