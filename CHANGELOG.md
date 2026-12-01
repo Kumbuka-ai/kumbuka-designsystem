@@ -6,7 +6,12 @@ permission of the copyright holder is prohibited.
 -->
 # Changelog
 
-## 0.1.0 (unreleased, work in progress)
+## 0.1.0 (2026-12-01)
+
+The first tagged state, the foundation the Kumbuka consoles build on. What a section of
+`docs/DESIGN-SYSTEM.md` says about its own state (ratified, proposed, open) holds within this
+release: proposed patterns may still change in a later 0.y.
+
 
 - Tokens for light and dark theme, colour ring and user palette, typography, density.
 - Components: buttons, form fields and further field types, combined controls, grouping
