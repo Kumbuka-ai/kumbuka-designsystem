@@ -22,7 +22,8 @@
   },
   "scripts": {
     "tokens": "node scripts/tokens-json.mjs",
-    "check": "node scripts/tokens-json.mjs --check"
+    "check": "node scripts/tokens-json.mjs --check",
+    "palette": "node scripts/palette-svg.mjs"
   },
   "engines": {
     "node": ">=24"
