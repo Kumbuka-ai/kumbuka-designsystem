@@ -1271,3 +1271,18 @@ p.k-meta, .k-meta > p { max-width: 80ch; }
 @media (max-width: 600px) { .k-dlg-note { flex-basis: 100%; } }
 /* A menu entry that navigates is an anchor with the menu-item look. */
 a.k-menu-item { color: inherit; text-decoration: none; }
+
+/* ---------------- Round 7 of 2026-12-01: operator review on a phone ---------------- */
+/* Detail foot with several actions: they sit side by side with a gap and wrap; only a leading text-style
+   (tertiary) action keeps the pull to the text edge. Before, every button pulled 10 px left and covered its
+   neighbour. */
+.k-tdet-foot { flex-wrap: wrap; align-items: center; gap: 8px; }
+.k-tdet-foot .k-btn { margin-left: 0; }
+.k-tdet-foot > .k-btn--tertiary:first-child { margin-left: -10px; }
+/* An expanded row reads as open at a glance: its toggle is filled (anchor), its title is set in 600, and the
+   row and its detail share the sunken ground without a rule between them. Not the selection edge: open is
+   not selected. */
+.k-tbl tbody tr.is-open > td { border-bottom-color: transparent; }
+.k-tbl tbody tr.is-open .k-texp { background: var(--fill-anchor); color: var(--on-anchor); }
+.k-tbl tbody tr.is-open .k-texp:hover { filter: brightness(1.15); }
+.k-tbl tbody tr.is-open .k-ttitle { font-weight: 600; }

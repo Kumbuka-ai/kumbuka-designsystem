@@ -644,3 +644,11 @@ size; a button or link in a capped title cell truncates itself; the table detail
 scroller and is never clipped by its cell; a fill table grows with its rows on phones.
 
 - Also: `k-panel-head` keeps title and tools on one row in a narrow panel (the note wraps below); `k-dlg-note` (a plain note in a dialog foot); `a.k-menu-item` (a navigating menu entry keeps the menu look).
+
+### 25.6 Round 7: the expanded row (proposed 2026-12-01, operator review on a phone)
+
+An expanded row reads as open at a glance: its toggle (`k-texp`) is filled with the anchor colour, its title
+(`k-ttitle`) is set in 600, and the row and its detail share the sunken ground with no rule between them. It
+does not use the selection edge, because open is not selected. The detail foot (`k-tdet-foot`) holds several
+actions side by side with an 8 px gap and wraps; only a leading tertiary action keeps the pull to the text
+edge (before, each button pulled 10 px left and covered its neighbour).
