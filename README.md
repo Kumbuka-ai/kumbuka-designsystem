@@ -10,8 +10,9 @@ The design system of the Kumbuka suite: tokens, components, interaction rules an
 pattern round on, page patterns and templates. It is the leading design source; the Kumbuka
 console and the service interfaces are concrete applications built on it.
 
-Status: **0.1, work in progress.** Sections of the documentation are marked ratified,
-proposed or open. Nothing here is a stable API yet.
+Status: **0.1.0**, the first tagged state (2026-12-01). Sections of the documentation are marked
+ratified, proposed or open; a proposed pattern may still change in a later 0.y, and until 1.0
+every change that breaks a consumer raises y (`docs/CONSUMING.md`, section 6).
 
 ## Contents
 
