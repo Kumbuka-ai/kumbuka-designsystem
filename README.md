@@ -21,6 +21,7 @@ proposed or open. Nothing here is a stable API yet.
 | `css/components.css` | Components; they read semantic tokens only |
 | `docs/DESIGN-SYSTEM.md` | The rules: what is ratified, proposed and open |
 | `showcase/index.html` | Renders every component and state for review (open it in a browser) |
+| `docs/CONSUMING.md` | How a product takes the design system in: exports, rules, the map from class to template to React component, how a change travels |
 | `assets/brand/` | Kumbuka logo, not covered by the code licence, see `TRADEMARKS.md` |
 
 ## Using it
