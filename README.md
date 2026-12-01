@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+All rights reserved. Copying, reproduction, distribution or any other
+use of this file, in whole or in part, without the prior written
+permission of the copyright holder is prohibited.
+-->
 # Kumbuka Design System
 
 The design system of the Kumbuka suite: tokens, components, interaction rules and, from the
@@ -27,6 +33,14 @@ compact density.
 <link rel="stylesheet" href="tokens/tokens.css">
 <link rel="stylesheet" href="css/components.css">
 ```
+
+As a package (`package.json`, `@kumbuka-ai/designsystem`): the stylesheets are exported as
+`@kumbuka-ai/designsystem/tokens.css` and `@kumbuka-ai/designsystem/components.css`, the tokens as data
+as `@kumbuka-ai/designsystem/tokens.json` (one entry per rule block: selector, media query, custom
+properties), for a product that checks its contrast pairs against the real values. `npm run tokens`
+regenerates the JSON from `tokens/tokens.css`; `npm run check` fails when it is out of date. The package
+is marked private until the way of delivery is decided (registry or tagged git dependency); nothing is
+published yet.
 
 Fonts: Inter, Space Grotesk, JetBrains Mono. Icons: Lucide (ISC). The product components
 will be built on TanStack Table, React Aria Components and dnd-kit (see section 23 of the
