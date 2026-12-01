@@ -651,4 +651,6 @@ An expanded row reads as open at a glance: its toggle (`k-texp`) is filled with 
 (`k-ttitle`) is set in 600, and the row and its detail share the sunken ground with no rule between them. It
 does not use the selection edge, because open is not selected. The detail foot (`k-tdet-foot`) holds several
 actions side by side with an 8 px gap and wraps; only a leading tertiary action keeps the pull to the text
-edge (before, each button pulled 10 px left and covered its neighbour).
+edge (before, each button pulled 10 px left and covered its neighbour). The expand toggle fits its 36 px column on every
+screen: 28 px wide, 40 px high on touch screens, its cell padded 4 px on each side (before, touch screens
+widened it to 44 px and the sticky number column covered half of it).

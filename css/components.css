@@ -1286,3 +1286,9 @@ a.k-menu-item { color: inherit; text-decoration: none; }
 .k-tbl tbody tr.is-open .k-texp { background: var(--fill-anchor); color: var(--on-anchor); }
 .k-tbl tbody tr.is-open .k-texp:hover { filter: brightness(1.15); }
 .k-tbl tbody tr.is-open .k-ttitle { font-weight: 600; }
+/* The expand toggle always fits its 36 px column, also on touch screens (it was widened to 44 px there and slid
+   under the sticky number column): 28 px wide (above the 24 px minimum), 40 px high on touch, its cell padded
+   4 px on each side. */
+.k-tbl td:has(> .k-texp), .k-tbl th:has(> .k-texp) { padding-left: 4px; padding-right: 4px; }
+.k-tbl .k-texp { width: 28px; min-width: 28px; }
+@media (pointer: coarse) { .k-tbl .k-texp { height: 40px; min-height: 40px; } }
