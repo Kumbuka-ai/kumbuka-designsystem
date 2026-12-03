@@ -160,6 +160,7 @@ A change lands here first: the class in `css/components.css` (or the token in `t
 `npm run tokens` and `npm run palette`), its rule in `docs/DESIGN-SYSTEM.md`, its states in the showcase, a
 line in `CHANGELOG.md`. `npm run check` stays green. New patterns enter as a proposal (a round of section 25)
 and become stable when they are ratified. Until 1.0, a change that breaks a consumer raises the minor version.
+CI runs `npm run check` (`ci`) and the organisation's security gates (`security`) on every pull request and on `main`.
 
 ## Licence
 
