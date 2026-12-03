@@ -1,0 +1,53 @@
+# Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+# All rights reserved. Copying, reproduction, distribution or any other
+# use of this file, in whole or in part, without the prior written
+# permission of the copyright holder is prohibited.
+
+# The one machine check of the design system: `npm run check` regenerates the
+# token data from tokens/tokens.css and fails when tokens/tokens.json does not
+# match it byte for byte, so a stale or hand-edited token file cannot be merged.
+# It does not check anything visual and runs no component tests: how the
+# classes in css/components.css look, and whether the showcase still renders,
+# is not verified by this workflow.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: npm run check
+    # This repository is public. Own branches run on the self-hosted runners of
+    # the organisation (label apollo); a pull request from a fork runs on a
+    # hosted runner, so foreign code never executes on the build host.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'apollo' || 'ubuntu-latest' }}
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      # The package has no dependencies today and therefore no lockfile. Should
+      # one appear, it is installed exactly as locked.
+      - name: Install dependencies
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+
+      - name: Check tokens/tokens.json against tokens/tokens.css
+        run: npm run check
