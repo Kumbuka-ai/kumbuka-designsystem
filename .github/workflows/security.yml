@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   security:
-    uses: Kumbuka-ai/workflows/.github/workflows/reusable-security.yml@fix/trivy-dependency-free-package-json
+    uses: Kumbuka-ai/workflows/.github/workflows/reusable-security.yml@main
     # This repository is public. Own branches run on the self-hosted runners of
     # the organisation (label apollo); a pull request from a fork runs on a
     # hosted runner, so foreign code never executes on the build host.
