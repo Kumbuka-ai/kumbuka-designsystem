@@ -51,6 +51,8 @@ Rejected on the way: a navy canvas in dark mode (the brand colour as wallpaper c
 meaning and overwhelms), saturated navy cards with a bright pastel anchor (too loud), and
 any baby-blue selection tint in light mode.
 
+`--bg-canvas` is ground, never a reading surface: nothing readable stands on it directly (section 25.8).
+
 ## 3. Colour ring and user palette (ratified)
 
 Twelve hues on one OKLCH lightness and chroma grid (Ottosson, Oklab 2020; CSS Color 4),
@@ -661,3 +663,30 @@ The design system writes no visible word through CSS `content`, so a multilingua
 from its message catalogue. The only case was the mark of a changed field: `k-field--changed` no longer adds
 "geändert" through `::after`; the markup puts `<span class="k-changed">` with the word from the catalogue
 into the field's label. Breaking for a consumer that relied on the CSS text.
+
+### 25.8 Round 9: the canvas carries only surfaces (proposed 2026-12-11, operator review in sprint/218.10)
+
+Text that stands directly on the canvas belongs to nothing: it floats between the boxes, reads as washed out next
+to the white surfaces in the light theme and as graphite on graphite in the dark one. The cause was not contrast
+(`--fg-2` on `--bg-canvas` measures about 6.4:1 in light) but a missing rule: the page anatomy fixed the head and
+the boxes and left open what may stand between them, so every page decided on its own.
+
+**The rule.** The canvas carries surfaces only. Everything readable sits on a surface:
+
+| What | Where it goes |
+|---|---|
+| A short description of the page (one or two lines) | The page head, below title and context line. |
+| The tabs of a page | The page head, as its lower edge; the head's rule is the line of the tabs. |
+| Search and tools of a list | The head of the box that holds the list (`k-panel-head`). |
+| A section title | The head of its box (`k-panel-title`); there are no free headings on the canvas. |
+| A note about the content of a box | The foot of that box (`k-panel-foot`). |
+
+Gaps between boxes stay empty. The rule holds in both themes and needs no new token.
+
+| Class | What | Markup |
+|---|---|---|
+| `k-panel-foot` | The foot of a box: a note about its content, a source, a hint where something is set. 12 px, `--fg-2`, rule above. | `<section class="k-panel"><header class="k-panel-head">…</header>…<footer class="k-panel-foot">text or icon and text</footer></section>` |
+
+The page head itself belongs to the shell of a product (the unified console draws it in `shared/console.css` as
+`page-desc` and `page-tabs`); what this section fixes for every product is the rule, and `k-panel-foot` as the one
+place for a box's note. Reference page: Verwaltung › Gruppen und Rollen of the unified console (sprint/218.10).
