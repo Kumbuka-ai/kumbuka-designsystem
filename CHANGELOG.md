@@ -6,6 +6,12 @@ permission of the copyright holder is prohibited.
 -->
 # Changelog
 
+## Unreleased
+
+- Proposed, 2026-12-11 (section 25.8, sprint/218.10): the canvas carries only surfaces. A page's description and
+  tabs sit in its head, a list's search and tools in the head of its box, a box's note in its foot; new class
+  `k-panel-foot`. `--bg-canvas` is documented as ground, never a reading surface.
+
 ## 0.1.0 (2026-12-01)
 
 The first tagged state, the foundation the Kumbuka consoles build on. What a section of
