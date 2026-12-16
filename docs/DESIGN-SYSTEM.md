@@ -1,21 +1,17 @@
 <!--
 Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
-All rights reserved. Copying, reproduction, distribution or any other
-use of this file, in whole or in part, without the prior written
-permission of the copyright holder is prohibited.
+SPDX-License-Identifier: MIT
 -->
 # Console Design System
 
-Working record of the Kumbuka design system, built in dispatch://kumbuka/sprint/218.2 and
-218.16. It states what has been ratified with the operator and what is still open. The
-values live in `tokens/tokens.css`, the components in `css/components.css`;
-`showcase/index.html` renders both for review. The unified console
-(`platform-specs/design/unified-console/`) is the concrete application: it keeps the shell
-and the product pages and builds on this design system. The JBAConsult
+Working record of the Kumbuka design system. It states what has been ratified and what is
+still open. The values live in `tokens/tokens.css`, the components in `css/components.css`;
+`showcase/index.html` renders both for review. The unified console is the concrete
+application: it keeps the shell and the product pages and builds on this design system. The JBAConsult
 design system stays the basis of all paper output (PDF, documents) and is not changed
 by this work.
 
-Status: in progress, state of 2026-11-24 midday. Continued in dispatch://kumbuka/sprint/218.16.
+Status: in progress, state of 2026-11-24 midday.
 Sections marked "proposed" are built in the showcase and await ratification; "ratified"
 sections are binding; "open" sections are not yet worked.
 
@@ -133,7 +129,7 @@ icon and a dashed border; "not possible yet" is only dimmed.
   long fields span both columns.
 - Read state B: label and value without a frame at rest; on hover the field shows a frame
   (`--read-hover-border`, `--read-hover-bg`; lifted, never sunken, in dark mode). This
-  prepares in-place editing, whose mechanics belong to the pattern round (sprint/218.3).
+  prepares in-place editing, whose mechanics belong to the pattern round.
 - Every field type defines its read representation. Checkbox: the sentence stays, with a
   read-only box before it.
 
@@ -180,9 +176,9 @@ Each type defines an edit and a read representation.
 | Tree selection | tri-state boxes (partial = dash), expandable | selected paths as chips |
 
 Times are stored in UTC and shown in the user's time zone; the zone is written out only
-where it differs from the user's or in evidence views (audit, K8).
+where it differs from the user's or in evidence views (audit).
 
-Later, not in 218.2: a location field (geodata). Direction without Google: OpenStreetMap
+Later, not in this round: a location field (geodata). Direction without Google: OpenStreetMap
 tiles with MapLibre GL (BSD) and a geocoder such as Photon or Nominatim, self-hostable.
 
 Open, later: a WYSIWYG mode for business users without an IT background. Explaining
@@ -207,8 +203,8 @@ Breadcrumb for the Kumbuka hierarchy (start, scopes, scope, item, dispatch, chil
 dispatch). Every element leads up; an element with siblings (the scope) carries a chevron
 to switch sideways; long paths collapse their middle into an ellipsis menu; the current
 page is not a link and is followed by a copy-address button. How breadcrumb, side
-navigation, search and jump by address work together is the navigation concept of K1
-(sprint/218.4).
+navigation, search and jump by address work together is a navigation concept of its own,
+not part of this section.
 
 
 
@@ -216,7 +212,7 @@ Tabs structure blocks within one page (file tabs, settings), at most six. More s
 need a side navigation, not tabs; there is no overflow menu. Optional count badge and an
 error dot that shows a tab contains invalid fields. Arrow keys move between tabs
 (WAI-ARIA tabs pattern, roving tabindex). Page-level error box, wizard and page layouts
-belong to the pattern round (sprint/218.3).
+belong to the pattern round.
 
 ## 11. Review of 2026-11-24 (fixed)
 
@@ -243,7 +239,7 @@ keyboard access to an empty listbox). After: none.
 - Markdown headings in user content are shifted below the heading level of their
   context (product rule; the showcase renders them as h3).
 
-## 12. Table (ratified 2026-11-24, sprint/218.16)
+## 12. Table (ratified 2026-11-24)
 
 Large data sets are the normal case in Kumbuka (worklist, dispatch, memory, audit), so
 the table, not the card, is the main way to show many objects.
@@ -274,7 +270,7 @@ the table, not the card, is the main way to show many objects.
   text block clamped to four lines, at most six key-value pairs in two or three columns
   that the row does not already show, a footer with "Öffnen". No nested tables, tabs, forms or further expanders. Several rows
   may be open; "collapse all" in the header; the open state is not stored. Only the
-  chevron expands; the row's own link stays the entry to the detail (sprint/218.3).
+  chevron expands; the row's own link stays the entry to the detail (pattern round).
 - Row actions: the more-actions button is always visible, never hover-only; at most one
   direct action icon, also always visible. Destructive entries last, after a separator.
 - Selection: checkbox column with a tri-state header for the page. While anything is
@@ -284,7 +280,7 @@ the table, not the card, is the main way to show many objects.
   the table's settings menu. Density tokens may be set on any subtree.
 - Pagination is a per-instance switch: pages with size 25, 50 or 100, total count and
   page jump. No "load more" (it loses the position when returning from the detail).
-  Virtualisation is decided with audit and logs (K8), not built here.
+  Virtualisation is decided with the audit and log views, not built here.
 - Height (fixed 2026-11-24 after a double scroll in the showcase): embedded is the default;
   the table grows with its rows, the page scrolls vertically, the table only sideways.
   Fill is for the list page: the table takes the content area, the page does not scroll,
@@ -299,7 +295,7 @@ the table, not the card, is the main way to show many objects.
   a thin progress bar and `aria-busy`. Empty comes in two kinds: nothing exists yet
   (invitation with the create action) and nothing matches (reset the search or filter).
   A load failure shows inside the table body with "Erneut versuchen"; the page-level
-  error box belongs to sprint/218.3.
+  error box belongs to the pattern round.
 - Sortable list outside the table: drop marker is a line, position number per instance
   (on where order carries meaning), up/down buttons as the single-pointer alternative
   (WCAG 2.2, 2.5.7), keyboard as in dnd-kit.
@@ -342,7 +338,7 @@ read mode, and every table state and overlay (load, reload, empty, no match, err
 popover, settings menu, row menu, bulk bar; grouped, order mode, lifted row, move panel,
 refusal, confirmation with undo, grouping by another field): no violations.
 
-### Group list beside the table (ratified approach, layout preview for sprint/218.3)
+### Group list beside the table (ratified approach, layout preview for the pattern round)
 
 - In-table grouping works while the collapsed group heads fit one screen (about twelve).
   Fields with many values (workstreams, customers) get the group list beside the table
@@ -356,7 +352,7 @@ refusal, confirmation with undo, grouping by another field): no violations.
   it the group list takes that role.
 - Rejected: implicit collapsing of other groups when an expanded group exceeds the page
   size. The table would change state where the user did not act.
-- The page layout itself (list beside table) is ratified in sprint/218.3.
+- The page layout itself (list beside table) is ratified in the pattern round.
 
 ### Iterations as groups (ratified approach)
 
@@ -424,7 +420,7 @@ refusal, confirmation with undo, grouping by another field): no violations.
 - Sizes: S 460 px (confirmation), M 640 px (short form), L 880 px (form with groups).
   Larger dialogs and their layout are a topic of the pattern round.
 - Side panel from the right, 480 px: header with type, title and address, scrolling body,
-  footer with actions that stays. A permanently docked panel is a page layout (218.3).
+  footer with actions that stays. A permanently docked panel is a page layout (pattern round).
 
 ## 19. Icon vocabulary (ratified 2026-11-24)
 
@@ -456,7 +452,7 @@ rework and withdraw cover the cases.
 - New: pressed. Filled buttons darken (brightness 0.88), neutral buttons take the
   selection surface.
 
-## 22. Narrow screens (decided 2026-11-24 by operator delegation, built)
+## 22. Narrow screens (decided 2026-11-24, built)
 
 Measured at 390 px (phone) and 320 px (400 % zoom on 1280 px, WCAG 1.4.10): no horizontal
 page scroll, no script error, axe clean.
@@ -473,7 +469,7 @@ page scroll, no script error, axe clean.
 - Filter conditions stack (field, operator, value under each other); the remove button
   stays visible.
 - The group list sits above its table; the pattern "list, then content" belongs to the
-  pattern round (sprint/218.3).
+  pattern round.
 - Code blocks that scroll are focusable and labelled.
 
 ## 23. Implementation basis (ratified 2026-11-24)
@@ -487,8 +483,8 @@ is built on:
 | E2 | Menu, listbox, select, dialog, side panel, tooltip, toast, tabs | React Aria Components (Apache-2.0); one primitives library, Radix is out |
 | E3 | Dragging in tables, lists and onto the group list | dnd-kit (MIT), as in section 7; React Aria drag and drop is not used, one drag system only |
 | E4 | Tree table | React Aria Tree, without dragging (section 14) |
-| E5 | Virtualisation | open, decided with audit and logs (K8) |
-| E6 | Record | this section; the build decision itself belongs in the console's realisation node (REA-0008), handed over at closure because this bracket changes no nodes |
+| E5 | Virtualisation | open, decided with the audit and log views |
+| E6 | Record | this section |
 
 Reason for the table on TanStack rather than the React Aria Table: TanStack brings
 grouping with sums and limits, multi-sort and pagination as row models, and leaves the
@@ -500,15 +496,12 @@ per table variant). The components will be adapted
 heavily, so the console needs its own component library on top of these bases; whether it
 becomes a repository of its own, published as open source, is open (see section 24).
 
-## 24. Open in 218.16
+## 24. Open
 
 - Ratify sections 8 to 10 and 13 to 18, 20 and 21.
-- Own component library: separate open-source repository ("Kumbuka Design System") or part
-  of ee-console; to be decided outside this bracket.
-- Rebuild the console stylesheet (`unified-console/shared/console.css`) from this design
-  system so that the empty shell renders.
-- Design System artifact in Claude Design.
-- Then: commit by the operator, foreign review (Kimi) against the commit.
+- Own component library: a separate open-source repository or part of the consuming product;
+  not decided yet.
+- Rebuild the console stylesheet from this design system so that the empty shell renders.
 
 ## 25. Patterns extracted from the unified console (proposed 2026-11-30)
 
@@ -526,7 +519,7 @@ stylesheet may set grid, widths, order and spacing between blocks; it may not de
 radius, borders, icons or states of something that occurs on a second page. A pattern that is
 missing here is added here first, then used.
 
-Operator decisions of 2026-11-30: the provenance mark is square (radius 4 px; the pill stays
+Decisions of 2026-11-30: the provenance mark is square (radius 4 px; the pill stays
 reserved for the filter count); panel titles use the subsection step (14 px); step and process
 states map question to warning, waiting and running to info navy (running filled, waiting a ring),
 done to success; cancel in the save bar is neutral (section 5 wins over pattern 4.5).
@@ -535,7 +528,7 @@ done to success; cancel in the save bar is neutral (section 5 wins over pattern 
 |---|---|---|
 | `k-prov` | Provenance: reported (`gemeldet`, dashed) or measured (`--measured`, solid). Product rule: whatever a holder, person or agent states is reported; what the platform establishes is measured. | `<span class="k-prov" title="vom Absender gesagt, nicht von der Plattform festgestellt">gemeldet</span>`, `<span class="k-prov k-prov--measured" title="von der Plattform festgestellt">gemessen</span>`. Always with the title. |
 | `k-notice` | A static message on a page. `k-tmsg` stays the table message row. | `<div class="k-notice k-notice--warning"><div class="k-notice-body"><b>Lead.</b> text</div><div class="k-notice-acts">buttons</div></div>`. Tones `--info --warning --error --success --neutral`, `--locked` (lock icon), `--frame` (framed, no tint: a "belongs to" strip), `--plain` (no icon). The icon comes with the tone. No role by default; `role="alert"` only as the answer to an act. |
-| `k-effect` | The line above the buttons of an act: what it sets going and what it cannot undo. Product rule (DESIGN.md "Do"). | `<div class="k-effect k-effect--final" id="x"><p>…</p></div>`; the confirming button carries `aria-describedby="x"`. `--final` adds the lock for irreversible acts. Optional `<dl class="k-effect-list">` for effect categories (Beginnt nicht, Läuft zu Ende, …). |
+| `k-effect` | The line above the buttons of an act: what it sets going and what it cannot undo. Product rule. | `<div class="k-effect k-effect--final" id="x"><p>…</p></div>`; the confirming button carries `aria-describedby="x"`. `--final` adds the lock for irreversible acts. Optional `<dl class="k-effect-list">` for effect categories (Beginnt nicht, Läuft zu Ende, …). |
 | `k-statedot` | One state vocabulary for steps, Vorgänge and agents. | `<span class="k-statedot k-statedot--running is-live" role="img" aria-label="läuft">`. States `--running --waiting --question --error --scheduled --done --off`; `--lg`; `.is-live` pulses and stops under reduced motion. Never colour alone. |
 | `k-report` | An attributed account: who said what, when. | `<figure class="k-report k-report--question"><figcaption class="k-report-by"><b>Rückfrage</b> <span class="k-actor k-actor--agent">…</span> · time · <span class="k-prov">gemeldet</span></figcaption><div class="k-report-body">…</div></figure>`. Kinds `--question --disruption --addendum --order`; the frame carries the tone, never a side stripe. |
 | `k-panel` | A box with a head and a body (title, note, count, tools). | `<section class="k-panel" aria-labelledby><header class="k-panel-head"><h2 class="k-panel-title"/><span class="k-panel-note"/><span class="k-count"/><span class="sp"/>tools</header><div class="k-panel-body"/></section>`. `--flush` (body without padding), `--plain` (head without rule). The head sticks. (`k-box` is the checkbox and stays so.) |
@@ -565,11 +558,11 @@ done to success; cancel in the save bar is neutral (section 5 wins over pattern 
 | `k-tresize`, `k-tdrop-l/-r`, `k-tfocus`, `k-tfv`, `k-ttitle` | Table core: resize handle, column drop marker, row focus box, click-a-value-to-filter, title cell capped at 160 px on narrow screens. | Extends section 12. Row focus versus the ratified cell focus is open (below). |
 | `k-filter` | The filter builder of section 7 as markup: head, condition rows (join, field, operator, value, remove), foot. | Conditions stack below 600 px (section 22). |
 
-Open, for Concept:
+Open:
 
 - **Row focus or cell focus in list tables.** Section 12 ratifies the grid keyboard model (cell by
-  cell) and that only the chevron expands; the task list of K3 implements row-roving focus, title
-  click expansion and stored open rows, and K3 SPEC 3.1 describes that. `k-tfocus` serves the
+  cell) and that only the chevron expands; the console's task list implements row-roving focus, title
+  click expansion and stored open rows, and its specification describes that. `k-tfocus` serves the
   latter until this is decided.
 - **The colour of "In Arbeit".** Section 15 does not map the worklist phase "in progress"; the
   task list draws it in the warning tone on about half of its rows, which spends the exception
@@ -599,7 +592,7 @@ Moving the console pages onto section 25 surfaced these gaps; they are closed be
 | `.k-field--error .k-read` | Fix: the error frame also reaches a read state nested in a `dd`. |
 | `--k-ic-task`, `--k-ic-question`, `--k-ic-inbox`, `--k-ic-person-required`, `--k-ic-chevrons-left`, `--k-ic-chevrons-right`, `--k-ic-pause`, `--k-ic-process`, `--k-ic-step-task`, `--k-ic-x`, `--k-ic-more` | Further icon masks; draw one with `<span class="k-ic" style="--k-ic: var(--k-ic-pause)">`. The object kinds (task, question, step task) now have one icon each. |
 
-### 25.2 Round 3: toned chips (proposed 2026-11-30, operator review)
+### 25.2 Round 3: toned chips (proposed 2026-11-30, review)
 
 `k-chip--info`, `--warning`, `--error`, `--success`: a chip that carries a status tone because its
 label means something (a signature, a four-eyes control, an exception that needs a hand). A toned
@@ -645,7 +638,7 @@ scroller and is never clipped by its cell; a fill table grows with its rows on p
 
 - Also: `k-panel-head` keeps title and tools on one row in a narrow panel (the note wraps below); `k-dlg-note` (a plain note in a dialog foot); `a.k-menu-item` (a navigating menu entry keeps the menu look).
 
-### 25.6 Round 7: the expanded row (proposed 2026-12-01, operator review on a phone)
+### 25.6 Round 7: the expanded row (proposed 2026-12-01, review on a phone)
 
 An expanded row reads as open at a glance: its toggle (`k-texp`) is filled with the anchor colour, its title
 (`k-ttitle`) is set in 600, and the row and its detail share the sunken ground with no rule between them. It

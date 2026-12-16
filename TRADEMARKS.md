@@ -1,3 +1,7 @@
+<!--
+Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+SPDX-License-Identifier: MIT
+-->
 # Trademarks
 
 "Kumbuka", "kumbuka.ai" and the Kumbuka logo (the files in `assets/brand/`) are trademarks
