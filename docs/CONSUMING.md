@@ -1,8 +1,6 @@
 <!--
 Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
-All rights reserved. Copying, reproduction, distribution or any other
-use of this file, in whole or in part, without the prior written
-permission of the copyright holder is prohibited.
+SPDX-License-Identifier: MIT
 -->
 # Consuming the design system
 
@@ -14,8 +12,8 @@ Two consumers exist today:
 
 | Consumer | Where | How it takes the design system |
 |---|---|---|
-| The clickable console | `platform-specs`, `design/unified-console/` | a vendored copy `shared/vendor/kumbuka-designsystem-<commit>/` (tokens and components CSS), replaced on every update, never edited |
-| The enterprise console | `ee-console`, `packages/ui` (`@kumbuka-ai/console-ui`) | as a dependency once the way of delivery is decided (registry or tagged git dependency); until then not at all |
+| The clickable console | a hand-written prototype of the console | a vendored copy `shared/vendor/kumbuka-designsystem-<commit>/` (tokens and components CSS), replaced on every update, never edited |
+| The console application | its React component library | as a dependency once the way of delivery is decided (registry or tagged git dependency); until then not at all |
 
 ## 1. What a consumer gets
 
@@ -54,8 +52,8 @@ system ships none). Icons: Lucide geometry, or the icon masks `--k-ic-*` of sect
 ## 3. Rules for a consumer
 
 1. **Classes are written by components, never by pages.** In the clickable console a page lays out (grid,
-   widths, order, spacing) and the shared templates in `shared/ui/` write the classes. In `ee-console` only
-   `packages/ui` writes `k-*`; a build guard turns every other use red. A page-local copy of a pattern is a
+   widths, order, spacing) and the shared templates in `shared/ui/` write the classes. In the console application only
+   its component library writes `k-*`; a build guard turns every other use red. A page-local copy of a pattern is a
    defect, whatever it looks like.
 2. **A missing pattern is added here first**, as a proposal (section 25 and its rounds), rendered in the
    showcase, then used by the consumer. It is never invented in a page.
@@ -63,16 +61,16 @@ system ships none). Icons: Lucide geometry, or the icon masks `--k-ic-*` of sect
    (section 25.7). `content` is used for decoration and for values taken from the markup only.
 4. **Tokens are never copied.** A product that needs a value (a contrast check, a chart colour) reads
    `tokens.json` of the version it consumes.
-5. **The version is pinned.** The clickable console names the commit in its vendor folder; `ee-console`
-   pins the package version. An update is its own change, with a look at what moved (section 6).
+5. **The version is pinned.** The clickable console names the commit in its vendor folder; the console
+   application pins the package version. An update is its own change, with a look at what moved (section 6).
 
 ## 4. From a class to a component
 
 Each component of the design system has a template in the clickable console and becomes one component of
-`@kumbuka-ai/console-ui`. The template shows the behaviour as specified; the React component carries the
+the console application's React component library. The template shows the behaviour as specified; the React component carries the
 same interface, typed, on the libraries of section 23.
 
-| Design system | Classes | Template in the clickable console | `@kumbuka-ai/console-ui` | State |
+| Design system | Classes | Template in the clickable console | React component | State |
 |---|---|---|---|---|
 | §12 Table, §22, §25.6 | `k-table`, `k-tscroll`, `k-tbl`, `k-tfix`, `k-ttitle`, `k-texp`, `k-tdetail`, `k-tgroup`, `k-tghead`, `k-sort`, `k-tresize`, `k-tdrop-*`, `k-tfocus`, `k-skel`, `k-progress` | `shared/ui/data-table.jsx` (`DataTable`, `TableSkeleton`, `useScrollerWidth`) | `DataTable` (TanStack Table) | template built 2026-12-01 |
 | §12 toolbar and foot, `k-filter` | `k-tbar`, `k-control`, `k-filter*`, `k-chiprow`, `k-chip`, `k-tfoot` | `shared/ui/data-table.jsx` (`SearchField`, `FilterBuilder`, `FilterChips`, `ViewMenu`, `GroupMenu`, `ColumnMenu`, `KeyLegend`, `TableFoot`) | parts of `DataTable` | template built 2026-12-01 |
@@ -92,9 +90,9 @@ same interface, typed, on the libraries of section 23.
    `DESIGN-SYSTEM.md` (a new round of section 25 while it is a proposal), its states in the showcase, a line
    in `CHANGELOG.md`. `npm run check` is green.
 2. **Clickable console:** the vendor folder is replaced by a copy named after the new commit, the imports in
-   `shared/console.css` and the reference in `spec/DESIGN.md` follow; the pages and templates adopt the change;
+   `shared/console.css` and the design reference of the console follow; the pages and templates adopt the change;
    the probes stay green.
-3. **ee-console:** the pinned version is raised in its own pull request, which shows the visual difference of
+3. **Console application:** the pinned version is raised in its own pull request, which shows the visual difference of
    the affected components; the component's stories and tests are adjusted.
 
 A breaking change (a class removed or renamed, a text that moves into markup) names the consumers it breaks

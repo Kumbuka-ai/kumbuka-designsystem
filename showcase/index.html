@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <!--
 Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
-All rights reserved. Copying, reproduction, distribution or any other
-use of this file, in whole or in part, without the prior written
-permission of the copyright holder is prohibited.
+SPDX-License-Identifier: MIT
 -->
 <html lang="de">
 <head>
@@ -130,8 +128,8 @@ body { margin: 0; }
     <div class="sc-spec"><span class="k-meta">Unterabschnitt 14/600</span><h4 class="k-h3">Gutachten</h4></div>
     <div class="sc-spec"><span class="k-meta">Text 14</span><span>Der Schaden wurde am Montag gemeldet und wird geprüft.</span></div>
     <div class="sc-spec"><span class="k-meta">Tabelle 13</span><span class="k-num" style="font-size:13px">7.400,00 € · 12.11.2026</span></div>
-    <div class="sc-spec"><span class="k-meta">Adresse als Link</span><span>Siehe <a class="k-link">worklist://kumbuka/item/4711</a> für den Vorgang.</span></div>
-    <div class="sc-spec"><span class="k-meta">Adresse als Kennung</span><span class="k-mono" style="display:inline-flex;gap:6px;align-items:center">dispatch://kumbuka/sprint/218.2 <i data-lucide="copy" style="width:14px;height:14px"></i></span></div>
+    <div class="sc-spec"><span class="k-meta">Adresse als Link</span><span>Siehe <a class="k-link">worklist://demo/item/4711</a> für den Vorgang.</span></div>
+    <div class="sc-spec"><span class="k-meta">Adresse als Kennung</span><span class="k-mono" style="display:inline-flex;gap:6px;align-items:center">dispatch://demo/vorgang/2219.2 <i data-lucide="copy" style="width:14px;height:14px"></i></span></div>
     <div class="sc-spec"><span class="k-meta">Inline-Code</span><span>Setzen Sie <code class="k-code">four_eyes: true</code> im Schritt.</span></div>
     <div class="sc-spec"><span class="k-meta">Tastenkürzel</span><span><kbd class="k-kbd">⌘ K</kbd> <kbd class="k-kbd">G</kbd> <kbd class="k-kbd">V</kbd></span></div>
     <div class="sc-spec"><span class="k-meta">Codeblock 13</span><pre class="k-pre" tabindex="0" aria-label="Codebeispiel"><span style="color:var(--code-comment)"># Prozessschritt Freigabe</span>
@@ -228,7 +226,7 @@ body { margin: 0; }
 
 <section class="sc-sec" id="navigation">
   <h1 class="k-title">Navigation in der Seite</h1>
-  <p class="sc-note">Breadcrumb für die Kumbuka-Hierarchie: jedes Glied führt nach oben, der Pfeil neben dem Scope wechselt seitwärts, lange Pfade klappen in der Mitte zusammen. Das Navigationskonzept selbst kommt in K1.</p>
+  <p class="sc-note">Breadcrumb für die Kumbuka-Hierarchie: jedes Glied führt nach oben, der Pfeil neben dem Scope wechselt seitwärts, lange Pfade klappen in der Mitte zusammen. Das Navigationskonzept selbst folgt später.</p>
   <div class="k-card"><div id="crumbs"></div><div class="sc-row" style="margin-top:8px"><button type="button" class="k-btn k-btn--tertiary" id="crumbtoggle"><i data-lucide="unfold-horizontal"></i>Ganzen Pfad zeigen</button></div></div>
   <p class="sc-note">Tabs gliedern Blöcke innerhalb einer Seite, höchstens sechs. Wer mehr Abschnitte hat, braucht eine Seitennavigation, keine Tabs. Zähler und ein Fehlerpunkt sind optional. Pfeiltasten wechseln den Tab.</p>
   <div class="k-card"><div class="k-tabs" role="tablist" id="tabs" aria-label="Vorgang 4711"></div><div class="k-tabpanel" role="tabpanel" id="tabpanel"></div></div>
@@ -246,8 +244,8 @@ body { margin: 0; }
   <h2 id="t-aufklappbar" class="k-h2" style="margin-top:12px">Aufklappbar</h2>
   <p class="sc-note">Der Pfeil vor der Zeile klappt eine Detailzeile mit fester Form auf: ein Textblock (höchstens vier Zeilen), höchstens sechs Angaben, die nicht schon in der Zeile stehen, „Öffnen“ als Einstieg ins Detail. Nichts sonst: keine Untertabelle, keine Tabs, kein Formular, kein weiterer Aufklapper. Mehrere Zeilen dürfen offen sein; „Alle zuklappen“ sitzt im Tabellenkopf. Ein Klick auf den Titel öffnet, nur der Pfeil klappt auf.</p>
   <div id="tble"></div>
-  <h2 id="t-postfach" class="k-h2" style="margin-top:12px">Gruppenliste neben der Tabelle <span class="k-state">Vorgriff auf 218.3</span></h2>
-  <p class="sc-note">Für Felder mit vielen Werten (Workstreams, Kunden): die Gruppen stehen nicht in der Tabelle, sondern daneben, wie Ordner in einem Postfach. Links suchen und wählen, rechts die Einträge der Gruppe. Eine Zeile am Griff auf einen Workstream links ziehen verschiebt sie; Klick auf den Griff oder „In anderen Workstream …“ im Zeilenmenü macht dasselbe mit Suche, ohne Ziehen. Das Seitenlayout selbst wird in sprint/218.3 ratifiziert.</p>
+  <h2 id="t-postfach" class="k-h2" style="margin-top:12px">Gruppenliste neben der Tabelle <span class="k-state">Vorgriff auf die Musterrunde</span></h2>
+  <p class="sc-note">Für Felder mit vielen Werten (Workstreams, Kunden): die Gruppen stehen nicht in der Tabelle, sondern daneben, wie Ordner in einem Postfach. Links suchen und wählen, rechts die Einträge der Gruppe. Eine Zeile am Griff auf einen Workstream links ziehen verschiebt sie; Klick auf den Griff oder „In anderen Workstream …“ im Zeilenmenü macht dasselbe mit Suche, ohne Ziehen. Das Seitenlayout selbst wird in der Musterrunde festgelegt.</p>
   <div class="k-mailbox"><nav class="k-gnav" id="mbnav" aria-label="Workstreams"></nav><div class="k-mbmain"><div class="k-mbhead" id="mbhead"></div><div id="tblm" class="k-mbtable"></div></div></div>
   <h2 id="t-baum" class="k-h2" style="margin-top:12px">Baumtabelle <span class="k-state">Vorschlag</span></h2>
   <p class="sc-note">Für echte Hierarchien (Meilenstein, Item, Unteritem; Klammer und Kinder). Ein Tabstopp; Pfeil hoch und runter wechselt die Zeile, rechts klappt auf oder springt ins erste Kind, links klappt zu oder springt zum Elternteil, Enter öffnet. Eltern zeigen den Fortschritt ihrer Blätter. Keine Steuerelemente in den Zeilen, kein Ziehen: Umhängen geschieht über „Verschieben nach …“.</p>
@@ -279,7 +277,7 @@ body { margin: 0; }
     <button type="button" class="k-btn k-btn--secondary" data-open="delete">Unumkehrbar mit Eingabe</button>
     <button type="button" class="k-btn k-btn--secondary" data-open="form">Formular-Dialog</button>
     <button type="button" class="k-btn k-btn--secondary" data-open="sheet">Seitenpanel</button></div>
-  <p class="sc-note">Das Seitenpanel kommt von rechts (480 px), für Details und kurze Aktionen zu einem Eintrag, ohne die Liste zu verlassen. Kopf mit Typ, Titel und Adresse, Inhalt scrollt, Fuß mit den Aktionen bleibt stehen. Ein dauerhaft angedocktes Panel ist ein Seitenlayout und gehört zu Master-Detail (218.3).</p>
+  <p class="sc-note">Das Seitenpanel kommt von rechts (480 px), für Details und kurze Aktionen zu einem Eintrag, ohne die Liste zu verlassen. Kopf mit Typ, Titel und Adresse, Inhalt scrollt, Fuß mit den Aktionen bleibt stehen. Ein dauerhaft angedocktes Panel ist ein Seitenlayout und gehört zu Master-Detail.</p>
 </section>
 
 <section class="sc-sec" id="icons-sec">
@@ -949,7 +947,7 @@ function bindTyped(F2) {
 }
 
 /* ---------------- Breadcrumb ---------------- */
-const CRUMBS = [['home', 'Start', 'house'], ['scopes', 'Scopes', 'layout-grid'], ['scope', 'Schaden', 'folder', ['Schaden', 'Vertrieb', 'Intern', 'Revision']], ['item', 'Item 4711 · Wasserschaden Halle 3', 'list-checks'], ['disp', 'Vorgang 218', 'workflow'], ['child', 'Prüfschritt 218.2', 'git-commit-horizontal']];
+const CRUMBS = [['home', 'Start', 'house'], ['scopes', 'Scopes', 'layout-grid'], ['scope', 'Schaden', 'folder', ['Schaden', 'Vertrieb', 'Intern', 'Revision']], ['item', 'Item 4711 · Wasserschaden Halle 3', 'list-checks'], ['disp', 'Vorgang 2219', 'workflow'], ['child', 'Prüfschritt 2219.2', 'git-commit-horizontal']];
 let crumbsCollapsed = true, scopeName = 'Schaden';
 function renderCrumbs() {
   const list = CRUMBS.map(c => c[0] === 'scope' ? [c[0], scopeName, c[2], c[3]] : c);
@@ -959,7 +957,7 @@ function renderCrumbs() {
     const last = i === show.length - 1;
     if (!c) return `<li style="display:flex;align-items:center">${sep}<div style="position:relative">${dd('crumbmore', '…', list.slice(1, -3).map(x => x[1]), () => {}, true).replace('class="k-control"', 'class="k-crumb" style="border:0;background:transparent;min-height:0;padding:3px 6px"').replace(/<i data-lucide="chevron-down"[^>]*><\/i>/, '')}</div></li>`;
     return `<li style="display:flex;align-items:center">${i ? sep : ''}<a class="k-crumb"${last ? ' aria-current="page"' : ' href="#navigation"'}><i data-lucide="${c[2]}" style="width:14px;height:14px"></i>${esc(c[1])}</a>${c[3] && !last ? `<div style="position:relative">${dd('crumbsib', '', c[3], v => { scopeName = v; }, true).replace('class="k-control"', 'class="k-crumb-sib" aria-label="Anderen Scope wählen" style="border:0;background:transparent;min-height:0;padding:3px 2px;width:auto"').replace('<span></span>', '')}</div>` : ''}</li>`; }).join('')}
-    <li style="display:flex;align-items:center;margin-left:6px"><button type="button" class="k-btn k-btn--icon" data-tip="Adresse kopieren: dispatch://kumbuka/sprint/218.2" aria-label="Adresse kopieren" style="width:26px;height:26px"><i data-lucide="copy"></i></button></li></ol>`;
+    <li style="display:flex;align-items:center;margin-left:6px"><button type="button" class="k-btn k-btn--icon" data-tip="Adresse kopieren: dispatch://demo/vorgang/2219.2" aria-label="Adresse kopieren" style="width:26px;height:26px"><i data-lucide="copy"></i></button></li></ol>`;
   icons();
 }
 
@@ -1102,7 +1100,7 @@ $('mode2').onclick = e => { const b = e.target.closest('button'); if (!b) return
 document.addEventListener('click', e => { if (popOpen && !e.target.closest('.k-pop')) { popOpen = null; renderForm2(); } });
 
 
-/* ---------------- Table core (218.16): one core, variants by switch ---------------- */
+/* ---------------- Table core: one core, variants by switch ---------------- */
 const tdate = t => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 const tnum = n => n.toLocaleString('de-DE');
 const tmoney = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -1452,9 +1450,9 @@ function makeTable(o) {
     else if (a === 'srm') I.sort.splice(+t.dataset.i, 1);
     else if (a === 'pg') I.page += +v;
     else if (a === 'menu') { const id = +v; I.menu = I.menu === id ? null : id; I.pop = null; I.menuFocus = I.menu != null ? 1 : 0; }
-    else if (a === 'mi') { const id = I.menu; I.menu = null; say(t.dataset.what + ': ausgeführt in der Musterrunde (218.3).'); I.focusNext = 'm-' + id; }
-    else if (a === 'noop') say((t.dataset.what || 'Aktion') + ': ausgeführt in der Musterrunde (218.3).');
-    else if (a === 'open') { e.preventDefault(); say('Öffnet Vorgang ' + v + '. Wohin, entscheidet Master-Detail (218.3).'); }
+    else if (a === 'mi') { const id = I.menu; I.menu = null; say(t.dataset.what + ': ausgeführt in der Musterrunde.'); I.focusNext = 'm-' + id; }
+    else if (a === 'noop') say((t.dataset.what || 'Aktion') + ': ausgeführt in der Musterrunde.');
+    else if (a === 'open') { e.preventDefault(); say('Öffnet Vorgang ' + v + '. Wohin, entscheidet Master-Detail.'); }
     else if (a === 'retry') { I.state = 'loading'; render(); setTimeout(() => { I.state = 'data'; render(); }, 900); return; }
     else if (a === 'reset') { I.q = ''; I.focusNext = 'tq'; }
     else if (a === 'order') { I.order = !I.order; I.pop = null; I.lift = null; I.msg = null;
@@ -1554,7 +1552,7 @@ function renderTConf() {
 }
 
 
-/* Mailbox: group list beside the table (preview for sprint/218.3). Rows drag onto a group; the group list scales to hundreds. */
+/* Mailbox: group list beside the table (preview for the pattern round). Rows drag onto a group; the group list scales to hundreds. */
 const WS = (() => { const T = ['Schaden', 'Kfz', 'Gutachten', 'Leben', 'Haftpflicht', 'Gewerbe', 'Rechtsschutz', 'Hausrat', 'Cyber'], R = ['Nord', 'Süd', 'Ost', 'West', 'Mitte', 'Bayern', 'Sachsen', 'Thüringen', 'Hessen', 'Berlin'];
   return ['Backend', 'Oberfläche', 'Betrieb', 'GTM', 'Meta', ...T.flatMap(t => R.map(r => t + ' ' + r))].slice(0, 87); })();
 const MROWS = (() => { const rows = tMakeRows(600, 2027); let s = 99; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -1630,29 +1628,29 @@ function toast(o) {
 const TSTW = [['Eingang', 'neutral'], ['Offen', 'info'], ['Geplant', 'info'], ['Erledigt', 'success']];
 const TWS = { backend: 'Backend', oberflaeche: 'Oberfläche', betrieb: 'Betrieb' };
 const TREE = [
-  { t: 'Meilenstein 1 · Backend steht', a: 'worklist://kumbuka/milestone/1', s: 1, w: 'backend', k: [
-    { t: 'Dispatch Welle 2', a: 'worklist://kumbuka/item/1101', s: 2, w: 'backend', k: [
-      { t: 'Store-Migration V6', a: 'worklist://kumbuka/item/1131', s: 3, w: 'backend' },
-      { t: 'Rückfragen als Bündel', a: 'worklist://kumbuka/item/1132', s: 2, w: 'backend' },
-      { t: 'Claim und Lease', a: 'worklist://kumbuka/item/1133', s: 1, w: 'backend' }] },
-    { t: 'Lebenszyklus der Worklist-Items', a: 'worklist://kumbuka/item/1104', s: 1, w: 'backend', k: [
-      { t: 'Zustandskette am Item', a: 'worklist://kumbuka/item/1141', s: 3, w: 'backend' },
-      { t: 'Schließen der Klammer', a: 'worklist://kumbuka/item/1142', s: 1, w: 'backend' }] },
-    { t: 'MCP-Adapter für Memory', a: 'worklist://kumbuka/item/1107', s: 3, w: 'backend' }] },
-  { t: 'Meilenstein 2 · Oberfläche und Documents', a: 'worklist://kumbuka/milestone/2', s: 1, w: 'oberflaeche', k: [
-    { t: 'Designsystem der Konsole', a: 'worklist://kumbuka/item/1143', s: 2, w: 'oberflaeche', k: [
-      { t: 'Tabelle', a: 'worklist://kumbuka/item/1150', s: 3, w: 'oberflaeche' },
-      { t: 'Statuschips und Toast', a: 'worklist://kumbuka/item/1151', s: 2, w: 'oberflaeche' },
-      { t: 'Dialog und Seitenpanel', a: 'worklist://kumbuka/item/1152', s: 2, w: 'oberflaeche' },
-      { t: 'Kachelansicht', a: 'worklist://kumbuka/item/1153', s: 1, w: 'oberflaeche' }] },
-    { t: 'Seitenmuster', a: 'worklist://kumbuka/item/1160', s: 0, w: 'oberflaeche', k: [
-      { t: 'Master-Detail', a: 'worklist://kumbuka/item/1161', s: 0, w: 'oberflaeche' },
-      { t: 'Gruppenliste neben der Tabelle', a: 'worklist://kumbuka/item/1162', s: 0, w: 'oberflaeche' }] },
-    { t: 'Dokumentendienst', a: 'worklist://kumbuka/item/1170', s: 0, w: 'backend' }] },
-  { t: 'Meilenstein 3 · Plattform 1.0 mit Audit', a: 'worklist://kumbuka/milestone/3', s: 0, w: 'betrieb', k: [
-    { t: 'Audit-Modus', a: 'worklist://kumbuka/item/1180', s: 0, w: 'betrieb' },
-    { t: 'Protokolldienst', a: 'worklist://kumbuka/item/1181', s: 0, w: 'betrieb', k: [
-      { t: 'Adressform log://', a: 'worklist://kumbuka/item/1182', s: 0, w: 'betrieb' }] }] }];
+  { t: 'Meilenstein 1 · Backend steht', a: 'worklist://demo/milestone/1', s: 1, w: 'backend', k: [
+    { t: 'Dispatch Welle 2', a: 'worklist://demo/item/1101', s: 2, w: 'backend', k: [
+      { t: 'Store-Migration V6', a: 'worklist://demo/item/1131', s: 3, w: 'backend' },
+      { t: 'Rückfragen als Bündel', a: 'worklist://demo/item/1132', s: 2, w: 'backend' },
+      { t: 'Claim und Lease', a: 'worklist://demo/item/1133', s: 1, w: 'backend' }] },
+    { t: 'Lebenszyklus der Worklist-Items', a: 'worklist://demo/item/1104', s: 1, w: 'backend', k: [
+      { t: 'Zustandskette am Item', a: 'worklist://demo/item/1141', s: 3, w: 'backend' },
+      { t: 'Schließen der Klammer', a: 'worklist://demo/item/1142', s: 1, w: 'backend' }] },
+    { t: 'MCP-Adapter für Memory', a: 'worklist://demo/item/1107', s: 3, w: 'backend' }] },
+  { t: 'Meilenstein 2 · Oberfläche und Documents', a: 'worklist://demo/milestone/2', s: 1, w: 'oberflaeche', k: [
+    { t: 'Designsystem der Konsole', a: 'worklist://demo/item/1143', s: 2, w: 'oberflaeche', k: [
+      { t: 'Tabelle', a: 'worklist://demo/item/1150', s: 3, w: 'oberflaeche' },
+      { t: 'Statuschips und Toast', a: 'worklist://demo/item/1151', s: 2, w: 'oberflaeche' },
+      { t: 'Dialog und Seitenpanel', a: 'worklist://demo/item/1152', s: 2, w: 'oberflaeche' },
+      { t: 'Kachelansicht', a: 'worklist://demo/item/1153', s: 1, w: 'oberflaeche' }] },
+    { t: 'Seitenmuster', a: 'worklist://demo/item/1160', s: 0, w: 'oberflaeche', k: [
+      { t: 'Master-Detail', a: 'worklist://demo/item/1161', s: 0, w: 'oberflaeche' },
+      { t: 'Gruppenliste neben der Tabelle', a: 'worklist://demo/item/1162', s: 0, w: 'oberflaeche' }] },
+    { t: 'Dokumentendienst', a: 'worklist://demo/item/1170', s: 0, w: 'backend' }] },
+  { t: 'Meilenstein 3 · Plattform 1.0 mit Audit', a: 'worklist://demo/milestone/3', s: 0, w: 'betrieb', k: [
+    { t: 'Audit-Modus', a: 'worklist://demo/item/1180', s: 0, w: 'betrieb' },
+    { t: 'Protokolldienst', a: 'worklist://demo/item/1181', s: 0, w: 'betrieb', k: [
+      { t: 'Adressform log://', a: 'worklist://demo/item/1182', s: 0, w: 'betrieb' }] }] }];
 const TR = { open: new Set(['0', '1', '1.0']), active: '0', live: '' };
 function treeNode(path) { let n = null, l = TREE; path.split('.').forEach(i => { n = l[+i]; l = n.k || []; }); return n; }
 function treeLeaves(n) { return n.k ? n.k.flatMap(treeLeaves) : [n]; }
@@ -1690,7 +1688,7 @@ $('tree').addEventListener('keydown', e => {
   else if (e.key === 'End') TR.active = rows[rows.length - 1].p;
   else if (e.key === 'ArrowRight') { if (has && !open) { TR.open.add(r.p); TR.live = r.n.t + ' aufgeklappt.'; } else if (has) TR.active = r.p + '.0'; }
   else if (e.key === 'ArrowLeft') { if (has && open) { TR.open.delete(r.p); TR.live = r.n.t + ' zugeklappt.'; } else if (r.p.includes('.')) TR.active = r.p.split('.').slice(0, -1).join('.'); }
-  else if (e.key === 'Enter') TR.live = 'Öffnet ' + r.n.t + '. Wohin, entscheidet Master-Detail (218.3).';
+  else if (e.key === 'Enter') TR.live = 'Öffnet ' + r.n.t + '. Wohin, entscheidet Master-Detail.';
   else handled = false;
   if (handled) { e.preventDefault(); renderTree(true); }
 });
@@ -1786,7 +1784,7 @@ function sheetClose(msg) { $('sheet').close(); if (msg) toast(msg); if (sheetFro
 $('sheet').addEventListener('cancel', e => { e.preventDefault(); sheetClose(); });
 $('sheet').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (!b) return; const a = b.dataset.sh;
   if (a === 'close') sheetClose(); else if (a === 'ok') sheetClose({ tone: 'success', text: 'Vorgang 1187 freigegeben.', action: { label: 'Rückgängig', fn: () => toast({ tone: 'info', text: 'Freigabe zurückgenommen.' }) } });
-  else if (a === 'edit') sheetClose({ tone: 'info', text: 'Bearbeiten im Panel zeigt die Musterrunde (218.3).' }); else if (a === 'copy') toast({ tone: 'success', text: 'Adresse kopiert.' }); });
+  else if (a === 'edit') sheetClose({ tone: 'info', text: 'Bearbeiten im Panel zeigt die Musterrunde.' }); else if (a === 'copy') toast({ tone: 'success', text: 'Adresse kopiert.' }); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; const k = b.dataset.open; if (k === 'sheet') sheetShow(b); else dlgShow(k, b); });
 
 /* ---------------- Icon vocabulary (proposal): one action, one icon, never reused for another meaning ---------------- */

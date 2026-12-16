@@ -1,6 +1,10 @@
+/*
+ * Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+ * SPDX-License-Identifier: MIT
+ */
 /* =====================================================================
    Kumbuka Console - Design Tokens
-   Sprint 218.2 (dispatch://kumbuka/sprint/218.2), ratified 2026-11-23.
+   Ratified 2026-11-23.
    Layers: primitives -> semantic (per theme) -> components (console.css).
    Components read semantic tokens only, never primitives.
    Themes: light (default) and dark; data-theme on <html> overrides

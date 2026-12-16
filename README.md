@@ -1,8 +1,6 @@
 <!--
 Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
-All rights reserved. Copying, reproduction, distribution or any other
-use of this file, in whole or in part, without the prior written
-permission of the copyright holder is prohibited.
+SPDX-License-Identifier: MIT
 -->
 <p align="center">
   <picture>
@@ -267,7 +265,10 @@ assets/brand/ the logo in navy and white (see TRADEMARKS.md)
 
 ## License
 
-Code and documentation: MIT, see [`LICENSE`](LICENSE). The Kumbuka name and logo are not licensed under
-MIT, see [`TRADEMARKS.md`](TRADEMARKS.md). Icons: Lucide geometry (ISC).
+The code, the tokens and the documentation are licensed under the MIT licence, see [`LICENSE`](LICENSE).
+This covers `tokens/`, `css/`, `scripts/`, `showcase/` and `docs/`.
 
-© 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+The name "Kumbuka", "kumbuka.ai" and the logo files in `assets/brand/` are trademarks and are not licensed
+under MIT; see [`TRADEMARKS.md`](TRADEMARKS.md) for what you may do with them. Icons: Lucide geometry (ISC).
+
+Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert

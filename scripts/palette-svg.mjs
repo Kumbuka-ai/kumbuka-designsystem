@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 /*
  * Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
- * All rights reserved. Copying, reproduction, distribution or any other
- * use of this file, in whole or in part, without the prior written
- * permission of the copyright holder is prohibited.
+ * SPDX-License-Identifier: MIT
  */
 // Writes docs/images/palette.svg from tokens/tokens.css: the brand colours, the surfaces of both themes and
 // the twelve hues of the colour ring (tint and deep, light theme), for the README. Run: npm run palette.
