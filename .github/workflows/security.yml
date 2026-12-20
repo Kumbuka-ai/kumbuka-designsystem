@@ -1,0 +1,46 @@
+# Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+# All rights reserved. Copying, reproduction, distribution or any other
+# use of this file, in whole or in part, without the prior written
+# permission of the copyright holder is prohibited.
+
+# The security gates: Semgrep OSS, Trivy and Gitleaks.
+#
+# The definition lives once, in Kumbuka-ai/workflows, and this file calls it. It is
+# not copied here on purpose: copies drift apart, and a rule change would have to
+# be made in every one of them. An exception this repository needs belongs to its
+# own tool configuration (.semgrepignore, .trivyignore, .gitleaksignore) — never
+# to the shared workflow, which must keep asking every repository the same
+# question.
+#
+# A finding turns the run RED rather than being filed somewhere nobody looks.
+
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, Mondays: a repository nobody pushes to still learns that a new CVE
+  # was published against something it carries.
+  schedule:
+    - cron: "11 4 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    uses: Kumbuka-ai/workflows/.github/workflows/reusable-security.yml@main
+    # This repository is public. Own branches run on the self-hosted runners of
+    # the organisation (label apollo); a pull request from a fork runs on a
+    # hosted runner, so foreign code never executes on the build host.
+    with:
+      runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'apollo' || 'ubuntu-latest' }}
+
+  # No image build here: the design system ships stylesheets, data and assets,
+  # no container image.

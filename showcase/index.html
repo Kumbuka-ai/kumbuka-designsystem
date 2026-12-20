@@ -409,7 +409,7 @@ body { margin: 0; }
 <dialog class="k-sheet" id="sheet" aria-labelledby="sheet-t"></dialog>
 <section class="k-toasts" id="toasts" aria-label="Benachrichtigungen"><div class="k-toast-stack"></div><div class="k-sr" role="status" aria-live="polite" id="toastlive"></div></section>
 
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -721,7 +721,7 @@ function bindDateFields(F2) {
 const W3 = {
   frist: 14, fristTxt: '', fristErr: '',
   titel: 'Wasserschaden in Halle 3 nach Rohrbruch im Obergeschoss',
-  token: 'kmb_live_7Hq2xR9mPa4ZcW8nT1vB3f9a', showTok: false, copied: false,
+  token: 'kmb_live_EXAMPLE_0000000000000000000', showTok: false, copied: false,
   files: [{ n: 'Gutachten_Meier_2026-11-20.pdf', s: 2480000, p: 100 }, { n: 'Foto_Halle3_01.jpg', s: 3150000, p: 100 }, { n: 'Video_Begehung.mov', s: 32000000, p: 100, fail: 'Zu groß: 32 MB, höchstens 25 MB je Datei.' }], over: false,
   md: '## Schadenshergang\n\nRohrbruch im **Obergeschoss**, Wasser lief in *Halle 3*.\n\n- Erstmeldung durch Hausmeister\n- Gutachten von `Dr. Meier` angefordert\n\nDetails siehe [Vorgang 4711](#).', mdTab: 'w',
   mail: 'meier@gutachten-jena.de', mailErr: '', url: 'https://hooks.schaden.example/kumbuka', urlErr: ''

@@ -6,6 +6,14 @@ permission of the copyright holder is prohibited.
 -->
 # Changelog
 
+## Unreleased
+
+- CI: `npm run check` and the organisation's security gates run on every pull request and on `main`.
+- Showcase: the Lucide script from unpkg carries a subresource integrity hash; the sample token in the
+  masked-input demo is a visible placeholder.
+- `scripts/palette-svg.mjs` finds token values without building a regular expression from the token
+  name; its output is unchanged.
+
 ## 0.1.0 (2026-12-01)
 
 The first tagged state, the foundation the Kumbuka consoles build on. What a section of

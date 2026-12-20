@@ -12,10 +12,16 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const css = readFileSync(fileURLToPath(new URL('tokens/tokens.css', root)), 'utf8');
+// The first declaration of the token at or after `from` whose value is a hex colour. A plain string search
+// for the name and a fixed pattern for the value, so no regular expression is ever built from input.
+const HEX_VALUE = /^:\s*(#[0-9a-fA-F]{3,8})/;
 const val = (name, from = 0) => {
-  const m = css.slice(from).match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,8})`));
-  if (!m) throw new Error(`token --${name} not found`);
-  return m[1];
+  const key = `--${name}`;
+  for (let at = css.indexOf(key, from); at !== -1; at = css.indexOf(key, at + 1)) {
+    const m = css.slice(at + key.length).match(HEX_VALUE);
+    if (m) return m[1];
+  }
+  throw new Error(`token --${name} not found`);
 };
 const darkAt = css.indexOf(':root[data-theme="dark"]');
 const RING = ['rose', 'crimson', 'orange', 'ochre', 'olive', 'green', 'turquoise', 'petrol', 'blue', 'navy', 'indigo', 'violet'];
