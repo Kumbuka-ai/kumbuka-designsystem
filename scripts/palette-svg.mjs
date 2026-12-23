@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const css = readFileSync(fileURLToPath(new URL('tokens/tokens.css', root)), 'utf8');
 const val = (name, from = 0) => {
-  const m = css.slice(from).match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,8})`));
+  const m = css.slice(from).match(new RegExp(`--${name}:\\s*(?:(#[0-9a-fA-F]{3,8})|var\\(--([\\w-]+)\\))`));
   if (!m) throw new Error(`token --${name} not found`);
-  return m[1];
+  return m[1] ?? val(m[2]);   // a semantic token may point at a primitive
 };
 const darkAt = css.indexOf(':root[data-theme="dark"]');
 const RING = ['rose', 'crimson', 'orange', 'ochre', 'olive', 'green', 'turquoise', 'petrol', 'blue', 'navy', 'indigo', 'violet'];

@@ -6,6 +6,14 @@ permission of the copyright holder is prohibited.
 -->
 # Changelog
 
+## Unreleased
+
+- Dark theme: panels in the blue of the website, text in its white, brighter secondary and
+  tertiary text, canvas and frame on one darker blue.
+- Dark ochre (warning): a clear yellow on a quiet ground instead of tan on brown.
+- `k-stage` with the `--stage-*` tokens: raised surfaces for objects lying free on the canvas.
+- `--night-1` to `--night-8`: one named blue ladder for every surface, mark and block line of the dark theme.
+
 ## 0.1.0 (2026-12-01)
 
 The first tagged state, the foundation the Kumbuka consoles build on. What a section of

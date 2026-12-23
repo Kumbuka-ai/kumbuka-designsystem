@@ -1294,3 +1294,10 @@ a.k-menu-item { color: inherit; text-decoration: none; }
 .k-tbl td:has(> .k-texp), .k-tbl th:has(> .k-texp) { padding-left: 4px; padding-right: 4px; }
 .k-tbl .k-texp { width: 28px; min-width: 28px; }
 @media (pointer: coarse) { .k-tbl .k-texp { height: 40px; min-height: 40px; } }
+
+/* ---------------- Stage (2026-12-23) ---------------- */
+/* A free work surface on the canvas whose objects are cards, labels and lines (process editor). In the dark theme
+   the panel blue lies too close to the canvas to carry small objects, so everything on a stage uses the raised
+   surfaces. The components stay unchanged: the stage only re-reads their surface tokens. Light looks as before. */
+.k-stage { --bg-panel: var(--stage-panel); --bg-sunken: var(--stage-sunken); --bg-hover: var(--stage-hover);
+           --bg-selected: var(--stage-selected); --border: var(--stage-border); }

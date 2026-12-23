@@ -39,17 +39,38 @@ three stages, orange only for creating. Per token only the value changes.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg-canvas` | `#f4f5f7` | `#13161d` |
+| `--bg-canvas` | `#f4f5f7` | `#0e1218` |
 | `--bg-frame` | `#ffffff` | `#0e1218` |
-| `--bg-panel` | `#ffffff` | `#1a202c` |
-| `--bg-hover` (stage 1) | `#eeeff1` | `#212835` |
-| `--bg-selected` + `--edge-selected` (stage 2) | `#e7e8e9` + `#15233F` | `#252e3f` + `#7386ab` |
+| `--bg-panel` | `#ffffff` | `#0f1620` |
+| `--bg-hover` (stage 1) | `#eeeff1` | `#1b2940` |
+| `--bg-selected` + `--edge-selected` (stage 2) | `#e7e8e9` + `#15233F` | `#24344c` + `#7386ab` |
 | `--fill-anchor` (stage 3, one per level) | `#15233F` | `#35476b` |
-| `--fg-1` / `--fg-2` | `#15233F` / `#505b6f` | `#dfe1e5` / `#a4a8af` |
+| `--fg-1` / `--fg-2` | `#15233F` / `#505b6f` | `#f4f1ea` / `#c2c1be` |
 
 Rejected on the way: a navy canvas in dark mode (the brand colour as wallpaper carries no
 meaning and overwhelms), saturated navy cards with a bright pastel anchor (too loud), and
 any baby-blue selection tint in light mode.
+
+Ratified 2026-12-23, dark theme only: panels take the blue of the website (`#0f1620`), text its
+white (`#f4f1ea`) in three strengths, canvas and frame share one darker blue (`#0e1218`). The blue
+is a near-black ground, not the brand navy rejected above. Canvas and panel measure 1.04:1, so a box is
+told by its border; small objects lying free on the canvas (process editor) stand on `k-stage`, whose raised
+surfaces (`--stage-*`) are the block step of the ladder.
+
+The night ladder is the only source of blue in the dark theme:
+
+| Step | Value | Role |
+|---|---|---|
+| `--night-1` | `#0e1218` | ground: canvas, frame |
+| `--night-2` | `#0f1620` | content: panels |
+| `--night-3` | `#161e2a` | inset: table heads, input wells, code |
+| `--night-4` | `#1b2940` | block: objects on a stage, hover |
+| `--night-5` | `#24344c` | selected, labels on a stage |
+| `--night-6` | `#35476b` | anchor: active entry, primary button |
+| `--night-7` | `#4a5870` | line around a block |
+| `--night-8` | `#7386ab` | mark: selection edge, focus |
+
+The hue ring (section 3) stays separate: its navy and blue carry meaning (info, link, user palette).
 
 ## 3. Colour ring and user palette (ratified)
 
@@ -62,6 +83,9 @@ counterparts. All 48 tint/text pairs measure between 5.7:1 and 9.1:1.
 Reserved hues: crimson 15° error, orange 45° brand and create, ochre 80° warning,
 green 150° success, navy 263° anchor and info. Error and orange are 30° apart; warning
 moved to ochre so that nothing status-like sits next to the brand orange.
+
+Ratified 2026-12-23: in the dark theme ochre leaves the grid (text `#f2cd64`, tint `#312b16`), because a
+dark yellow on the common lightness reads as brown. The pair measures 9.2:1.
 
 User palette for scopes and tags: ten hues (all except crimson and orange) in two
 expressions, soft and strong, giving 20 colours. A new tag starts with a colour derived
@@ -225,7 +249,7 @@ themes, edit and read mode. Before: four rule violations (contrast, labels, tree
 keyboard access to an empty listbox). After: none.
 
 - `--fg-3` was 4.36:1 on sunken light surfaces. Now `#5f6776` light (at least 4.6:1 on
-  every light surface, selection included) and `#949aa4` dark (4.8:1 on selection).
+  every light surface, selection included) and `#a4a4a3` dark (5.0:1 on selection).
 - Every control is linked to its label (`label for` or `aria-labelledby`); a field without
   a linked label must not exist, and the component enforces it.
 - Tree selection implements the WAI-ARIA tree pattern (treeitem, level, expanded, checked
