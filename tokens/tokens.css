@@ -13,6 +13,17 @@
   --brand-navy:   #15233F;   /* logo wordmark, light anchor */
   --brand-orange: #FF5B1F;   /* logo mark, CTA only */
 
+  /* Night: the one blue ladder of the dark theme, dark to light. Every dark surface
+     and mark is a step of it (the thin --border stays a neutral grey); no blue is mixed next to it. Steps 2, 3, 4 and 5 are the blues of the website. */
+  --night-1: #0e1218;   /* ground: canvas, frame */
+  --night-2: #0f1620;   /* content: panels */
+  --night-3: #161e2a;   /* inset: table heads, input wells, code */
+  --night-4: #1b2940;   /* block: objects on a stage, hover */
+  --night-5: #24344c;   /* selected, labels on a stage */
+  --night-6: #35476b;   /* anchor: active entry, primary button */
+  --night-7: #4a5870;   /* line around a block */
+  --night-8: #7386ab;   /* mark: selection edge, focus */
+
   /* Hue ring: 12 hues on one OKLCH lightness/chroma grid (equal perceived weight).
      tint = chip ground, deep = text on tint, vivid = syntax/icons (light only),
      strong = saturated chip ground (user palette), strong-fg = text on strong. */
@@ -48,8 +59,9 @@
   --ochre-vivid-l: #896100;
   --ochre-strong-l: #ebc88e;
   --ochre-strong-fg-l: #583d00;
-  --ochre-tint-d: #3a2b11;
-  --ochre-fg-d: #dcb87a;
+  /* Dark ochre leaves the grid on purpose: a dark yellow reads as brown. Brighter text, quieter ground. */
+  --ochre-tint-d: #312b16;
+  --ochre-fg-d: #f2cd64;
   --ochre-strong-d: #6f4f07;
   --ochre-strong-fg-d: #f6ede0;
   --olive-tint-l: #eff3db;
@@ -198,6 +210,9 @@
   --fill-danger:   #c02447;  /* destructive only: delete, withdraw */
   --on-danger:     #ffffff;
   --border:        #dfe1e5;
+  /* Objects lying free on the canvas (process editor): read through .k-stage only. */
+  --stage-panel: #ffffff; --stage-sunken: #f4f5f7; --stage-hover: #eeeff1;
+  --stage-selected: #e7e8e9; --stage-border: #dfe1e5;
   --fg-1:          #15233F;
   --fg-2:          #505b6f;
   --fg-3:          #5f6776;   /* tertiary: suffixes, placeholders, comments; >= 4.5:1 on every light surface */
@@ -281,14 +296,14 @@
 /* ---------------- Dark theme ---------------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas:   #13161d;
-  --bg-frame:    #0e1218;
-  --bg-panel:    #1a202c;
-  --bg-sunken:   #171c25;
-  --bg-hover:    #212835;
-  --bg-selected: #252e3f;
-  --edge-selected: #7386ab;
-  --fill-anchor:   #35476b;
+  --bg-canvas:   var(--night-1);
+  --bg-frame:    var(--night-1);
+  --bg-panel:    var(--night-2);
+  --bg-sunken:   var(--night-3);
+  --bg-hover:    var(--night-4);
+  --bg-selected: var(--night-5);
+  --edge-selected: var(--night-8);
+  --fill-anchor:   var(--night-6);
   --on-anchor:     #ffffff;
   --fill-cta:      var(--brand-orange);
   --on-cta:        #13161d;
@@ -296,18 +311,21 @@
   --on-confirm:    #ffffff;
   --fill-danger:   #a73447;
   --on-danger:     #ffffff;
-  --border:        #2c333f;
-  --fg-1:          #dfe1e5;
-  --fg-2:          #a4a8af;
-  --fg-3:          #949aa4;
+  --border:        #343940;
+  /* Objects lying free on the canvas (process editor): read through .k-stage only. */
+  --stage-panel: var(--night-4); --stage-sunken: var(--night-5); --stage-hover: var(--night-5);
+  --stage-selected: var(--night-5); --stage-border: var(--night-7);
+  --fg-1:          #f4f1ea;   /* the white of the website */
+  --fg-2:          #c2c1be;
+  --fg-3:          #a4a4a3;
   --fg-link:       var(--navy-fg-d);
-  --read-hover-bg:     #212835;   /* lifted, never sunken */
-  --read-hover-border: #4a5263;
+  --read-hover-bg:     var(--night-4);   /* lifted, never sunken */
+  --read-hover-border: var(--night-7);
   --logo-wordmark: #ffffff;
   --shadow-float:  0 4px 14px rgba(0,0,0,0.40), 0 0 0 1px rgba(0,0,0,0.20);
   --backdrop:      rgba(0, 0, 0, 0.6);
-  --focus-color:   #7386ab;
-  --focus-ring:    0 0 0 2px var(--bg-panel), 0 0 0 4px #7386ab;
+  --focus-color:   var(--night-8);
+  --focus-ring:    0 0 0 2px var(--bg-panel), 0 0 0 4px var(--night-8);
 
   --status-error-fg:   var(--crimson-fg-d);  --status-error-bg:   var(--crimson-tint-d);
   --status-warning-fg: var(--ochre-fg-d);    --status-warning-bg: var(--ochre-tint-d);
@@ -380,14 +398,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
   color-scheme: dark;
-  --bg-canvas:   #13161d;
-  --bg-frame:    #0e1218;
-  --bg-panel:    #1a202c;
-  --bg-sunken:   #171c25;
-  --bg-hover:    #212835;
-  --bg-selected: #252e3f;
-  --edge-selected: #7386ab;
-  --fill-anchor:   #35476b;
+  --bg-canvas:   var(--night-1);
+  --bg-frame:    var(--night-1);
+  --bg-panel:    var(--night-2);
+  --bg-sunken:   var(--night-3);
+  --bg-hover:    var(--night-4);
+  --bg-selected: var(--night-5);
+  --edge-selected: var(--night-8);
+  --fill-anchor:   var(--night-6);
   --on-anchor:     #ffffff;
   --fill-cta:      var(--brand-orange);
   --on-cta:        #13161d;
@@ -395,18 +413,21 @@
   --on-confirm:    #ffffff;
   --fill-danger:   #a73447;
   --on-danger:     #ffffff;
-  --border:        #2c333f;
-  --fg-1:          #dfe1e5;
-  --fg-2:          #a4a8af;
-  --fg-3:          #949aa4;
+  --border:        #343940;
+  /* Objects lying free on the canvas (process editor): read through .k-stage only. */
+  --stage-panel: var(--night-4); --stage-sunken: var(--night-5); --stage-hover: var(--night-5);
+  --stage-selected: var(--night-5); --stage-border: var(--night-7);
+  --fg-1:          #f4f1ea;   /* the white of the website */
+  --fg-2:          #c2c1be;
+  --fg-3:          #a4a4a3;
   --fg-link:       var(--navy-fg-d);
-  --read-hover-bg:     #212835;   /* lifted, never sunken */
-  --read-hover-border: #4a5263;
+  --read-hover-bg:     var(--night-4);   /* lifted, never sunken */
+  --read-hover-border: var(--night-7);
   --logo-wordmark: #ffffff;
   --shadow-float:  0 4px 14px rgba(0,0,0,0.40), 0 0 0 1px rgba(0,0,0,0.20);
   --backdrop:      rgba(0, 0, 0, 0.6);
-  --focus-color:   #7386ab;
-  --focus-ring:    0 0 0 2px var(--bg-panel), 0 0 0 4px #7386ab;
+  --focus-color:   var(--night-8);
+  --focus-ring:    0 0 0 2px var(--bg-panel), 0 0 0 4px var(--night-8);
 
   --status-error-fg:   var(--crimson-fg-d);  --status-error-bg:   var(--crimson-tint-d);
   --status-warning-fg: var(--ochre-fg-d);    --status-warning-bg: var(--ochre-tint-d);
