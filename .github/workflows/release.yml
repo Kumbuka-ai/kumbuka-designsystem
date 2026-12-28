@@ -1,0 +1,50 @@
+# Copyright (c) 2026 JBAConsult - Architekturberatung Johannes Bayer-Albert
+# SPDX-License-Identifier: MIT
+
+name: release
+
+# ---------------------------------------------------------------------------
+# A release of the design system is its tag vX.Y.Z; the package is published
+# to no registry (README, "As a package"). This workflow gives the tag its
+# GitHub release, whose text is the tag's section of CHANGELOG.md
+# (docs/changelog.md of Kumbuka-ai/workflows). A tag whose version has no
+# section, an empty or doubled one, the unrewritten generated draft, or one
+# naming an internal address is red, and no release is created.
+# ---------------------------------------------------------------------------
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  github-release:
+    name: github release
+    runs-on: apollo
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.ref }}
+
+      - id: changelog
+        uses: Kumbuka-ai/workflows/.github/actions/changelog-release@65121e9e8f4400a9209f781e98b2df2847fddb96 # main
+        with:
+          tag: ${{ github.ref_name }}
+
+      - name: gh release create
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          CHANGELOG_NOTES: ${{ steps.changelog.outputs.notes-file }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$CHANGELOG_NOTES" \
+            || gh release edit "$TAG" --notes-file "$CHANGELOG_NOTES"
