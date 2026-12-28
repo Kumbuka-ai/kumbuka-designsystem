@@ -229,6 +229,8 @@ A change lands here first: the class in `css/components.css` (or the token in `t
 a line in `CHANGELOG.md`. `npm run check` stays green. New patterns enter as a proposal and become stable
 when they are ratified. Until 1.0 the version is `0.y.z`: `y` rises for a change that breaks a consumer,
 `z` for an addition or a fix.
+CI runs `npm run check` (`ci`) and the organisation's security gates (`security`) on every pull request
+and on `main`.
 
 ## Project layout
 
