@@ -8,6 +8,11 @@ permission of the copyright holder is prohibited.
 
 ## Unreleased
 
+- Dark theme: panels in the blue of the website, text in its white, brighter secondary and
+  tertiary text, canvas and frame on one darker blue.
+- Dark ochre (warning): a clear yellow on a quiet ground instead of tan on brown.
+- `k-stage` with the `--stage-*` tokens: raised surfaces for objects lying free on the canvas.
+- `--night-1` to `--night-8`: one named blue ladder for every surface, mark and block line of the dark theme.
 - CI: `npm run check` and the organisation's security gates run on every pull request and on `main`.
 - Showcase: the Lucide script from unpkg carries a subresource integrity hash; the sample token in the
   masked-input demo is a visible placeholder.

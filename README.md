@@ -60,7 +60,7 @@ they do not restyle them.
 
 | | |
 |---|---|
-| **384** class selectors | buttons, fields, tables, menus, dialogs, status, provenance, navigation and the patterns of the console, in [`css/components.css`](css/components.css) |
+| **385** class selectors | buttons, fields, tables, menus, dialogs, status, provenance, navigation and the patterns of the console, in [`css/components.css`](css/components.css) |
 | **2** themes | light and dark; without a theme set, the dark one follows the system |
 | **2** densities | comfortable and compact, on the page or on any subtree |
 | **12** hues | a colour ring at equal perceived lightness (OKLCH), for scopes, tags and a user palette |
@@ -167,14 +167,14 @@ them. The roles that carry the look:
 |---|---|---|---|
 | `--brand-navy` | ![#15233F](https://img.shields.io/badge/-%2315233F-15233F?style=flat-square) | | logo wordmark, the light anchor |
 | `--brand-orange` | ![#FF5B1F](https://img.shields.io/badge/-%23FF5B1F-FF5B1F?style=flat-square) | | logo mark and the create button only |
-| `--bg-canvas` | ![#f4f5f7](https://img.shields.io/badge/-%23f4f5f7-f4f5f7?style=flat-square) | ![#13161d](https://img.shields.io/badge/-%2313161d-13161d?style=flat-square) | the page behind the panels |
-| `--bg-panel` | ![#ffffff](https://img.shields.io/badge/-%23ffffff-ffffff?style=flat-square) | ![#1a202c](https://img.shields.io/badge/-%231a202c-1a202c?style=flat-square) | cards and panels |
-| `--fg-1` | ![#15233F](https://img.shields.io/badge/-%2315233F-15233F?style=flat-square) | ![#dfe1e5](https://img.shields.io/badge/-%23dfe1e5-dfe1e5?style=flat-square) | primary text |
+| `--bg-canvas` | ![#f4f5f7](https://img.shields.io/badge/-%23f4f5f7-f4f5f7?style=flat-square) | ![#0e1218](https://img.shields.io/badge/-%230e1218-0e1218?style=flat-square) | the page behind the panels |
+| `--bg-panel` | ![#ffffff](https://img.shields.io/badge/-%23ffffff-ffffff?style=flat-square) | ![#0f1620](https://img.shields.io/badge/-%230f1620-0f1620?style=flat-square) | cards and panels |
+| `--fg-1` | ![#15233F](https://img.shields.io/badge/-%2315233F-15233F?style=flat-square) | ![#f4f1ea](https://img.shields.io/badge/-%23f4f1ea-f4f1ea?style=flat-square) | primary text |
 | `--fill-anchor` | ![#15233F](https://img.shields.io/badge/-%2315233F-15233F?style=flat-square) | ![#35476b](https://img.shields.io/badge/-%2335476b-35476b?style=flat-square) | stage 3 of the navy marking, one per level |
 | `--fill-cta` | ![#FF5B1F](https://img.shields.io/badge/-%23FF5B1F-FF5B1F?style=flat-square) | ![#FF5B1F](https://img.shields.io/badge/-%23FF5B1F-FF5B1F?style=flat-square) | the create button |
 | `--fill-confirm` | ![#137738](https://img.shields.io/badge/-%23137738-137738?style=flat-square) | ![#246e3a](https://img.shields.io/badge/-%23246e3a-246e3a?style=flat-square) | save, apply, ok |
 | `--fill-danger` | ![#c02447](https://img.shields.io/badge/-%23c02447-c02447?style=flat-square) | ![#a73447](https://img.shields.io/badge/-%23a73447-a73447?style=flat-square) | destructive acts only: delete, withdraw |
-| `--border` | ![#dfe1e5](https://img.shields.io/badge/-%23dfe1e5-dfe1e5?style=flat-square) | ![#2c333f](https://img.shields.io/badge/-%232c333f-2c333f?style=flat-square) | lines and edges |
+| `--border` | ![#dfe1e5](https://img.shields.io/badge/-%23dfe1e5-dfe1e5?style=flat-square) | ![#343940](https://img.shields.io/badge/-%23343940-343940?style=flat-square) | lines and edges |
 
 ## Components
 

@@ -12,14 +12,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const css = readFileSync(fileURLToPath(new URL('tokens/tokens.css', root)), 'utf8');
-// The first declaration of the token at or after `from` whose value is a hex colour. A plain string search
-// for the name and a fixed pattern for the value, so no regular expression is ever built from input.
-const HEX_VALUE = /^:\s*(#[0-9a-fA-F]{3,8})/;
+// The first declaration of the token at or after `from` whose value is a hex colour or a reference to
+// another token. A plain string search for the name and a fixed pattern for the value, so no regular
+// expression is ever built from input.
+const VALUE = /^:\s*(?:(#[0-9a-fA-F]{3,8})|var\(--([\w-]+)\))/;
 const val = (name, from = 0) => {
   const key = `--${name}`;
   for (let at = css.indexOf(key, from); at !== -1; at = css.indexOf(key, at + 1)) {
-    const m = css.slice(at + key.length).match(HEX_VALUE);
-    if (m) return m[1];
+    const m = css.slice(at + key.length).match(VALUE);
+    if (m) return m[1] ?? val(m[2]);   // a semantic token may point at a primitive
   }
   throw new Error(`token --${name} not found`);
 };
