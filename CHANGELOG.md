@@ -6,6 +6,16 @@ permission of the copyright holder is prohibited.
 -->
 # Changelog
 
+What changes for a product that takes the design system in, per release: one
+section `## X.Y.Z (YYYY-MM-DD)` per tagged version, newest first, in plain
+language; what is merged and not yet tagged stands under `## Unreleased`.
+
+Before the tag, the pull request that prepares the release drafts the section
+with `scripts/changelog/generate.sh --kind public` of Kumbuka-ai/workflows from
+the titles of the merged pull requests and rewrites the draft for its readers.
+The release workflow refuses a tag without its section, and the section becomes
+the text of the GitHub release.
+
 ## Unreleased
 
 - Dark theme: panels in the blue of the website, text in its white, brighter secondary and
